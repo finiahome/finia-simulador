@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué medida de alfombra necesito? · Finia Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --oliva:#69693F; --carbon:#3F3D38; --texto:#4A4848; --crema:#F5F2EB; --verde:#E9E6DC; --blanco:#fff;
+  --linea:#DCDCC8; --suave:#F0EDE4;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Instrument Sans",system-ui,-apple-system,sans-serif;background:var(--blanco);color:var(--carbon);-webkit-font-smoothing:antialiased;line-height:1.4}
+button,input,select{font-family:inherit;color:inherit}
+.fs-wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+.fs-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.fs-logo{flex:0 0 56px;height:56px}.fs-logo svg{width:100%;height:100%;display:block}
+.fs-logo b{font-size:11px;letter-spacing:.5px;line-height:1;border-bottom:1px solid #fff;padding-bottom:1px}
+.fs-logo span{font-size:6px;letter-spacing:1.5px;margin-top:2px}
+h1{font-size:clamp(22px,5.4vw,32px);line-height:1.1;margin:0;font-weight:700;color:var(--carbon)}
+.fs-sub{margin:8px 0 18px;color:var(--texto);font-size:15px;max-width:640px}
+.fs-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:900px){
+  .fs-grid{grid-template-columns:minmax(0,430px) minmax(0,1fr);align-items:start}
+  .fs-draw{position:sticky;top:16px;grid-column:2;grid-row:1 / span 3}
+}
+.fs-card{background:var(--blanco);border-radius:16px;padding:16px;border:1px solid var(--linea)}
+.fs-step{font-size:12px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--oliva);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.fs-step i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--oliva);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:0}
+.fs-amb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fs-amb button{border:1.5px solid var(--linea);background:var(--blanco);border-radius:12px;padding:10px 4px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:600;min-height:72px;transition:border-color .15s,background .15s}
+.fs-amb button svg{width:30px;height:30px;stroke:var(--carbon);fill:none;stroke-width:1.6}
+.fs-amb button[aria-pressed=true]{border-color:var(--oliva);background:var(--verde)}
+.fs-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fs-field{display:flex;flex-direction:column;gap:4px}
+.fs-field.full{grid-column:1/-1}
+.fs-field label{font-size:13px;font-weight:600;color:var(--texto)}
+.fs-num{display:flex;align-items:center;border:1.5px solid var(--linea);border-radius:10px;background:var(--blanco);overflow:hidden}
+.fs-num:focus-within{border-color:var(--oliva)}
+.fs-num input{border:0;outline:0;width:100%;padding:11px 4px 11px 12px;font-size:16px;background:transparent;min-width:0}
+.fs-num span{padding-right:10px;font-size:13px;color:#8a8a7a}
+.fs-num button{border:0;background:var(--suave);width:38px;align-self:stretch;font-size:18px;cursor:pointer;color:var(--oliva)}
+select.fs-sel{border:1.5px solid var(--linea);border-radius:10px;padding:11px 10px;font-size:16px;background:var(--blanco);width:100%}
+.fs-hint{font-size:12.5px;color:#7b7b6c;margin:8px 0 0}
+details.fs-room{margin-top:12px;border-top:1px dashed var(--linea);padding-top:10px}
+details.fs-room summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--oliva);list-style:none}
+details.fs-room summary::-webkit-details-marker{display:none}
+details.fs-room summary::before{content:"+ ";}
+details.fs-room[open] summary::before{content:"– ";}
+details.fs-room .fs-fields{margin-top:10px}
+.fs-lines{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fs-lines button{text-align:left;border:1.5px solid var(--linea);background:var(--blanco);border-radius:12px;padding:10px;cursor:pointer;display:flex;gap:8px;align-items:flex-start}
+.fs-lines button[aria-pressed=true]{border-color:var(--oliva);background:var(--verde)}
+.fs-lines .sw{flex:0 0 22px;height:22px;border-radius:6px;border:1px solid rgba(0,0,0,.15)}
+.fs-lines b{display:block;font-size:13.5px;line-height:1.15}
+.fs-lines small{display:block;font-size:11.5px;color:#76766a;margin-top:2px;line-height:1.2}
+.fs-lines button[disabled]{opacity:.45;cursor:not-allowed}
+.fs-tip{margin-top:10px;background:var(--suave);border-radius:10px;padding:9px 11px;font-size:13px;color:var(--texto)}
+.fs-tip b{color:var(--oliva)}
+.fs-sizes{display:flex;flex-wrap:wrap;gap:7px}
+.fs-sizes button{border:1.5px solid var(--linea);background:var(--blanco);border-radius:999px;padding:8px 12px;font-size:14px;font-weight:600;cursor:pointer;position:relative}
+.fs-sizes button[aria-pressed=true]{background:var(--oliva);border-color:var(--oliva);color:#fff}
+.fs-sizes button.rec.r1::after{content:"Recomendada"}
+.fs-sizes button.ok1::after{content:"Va bien";position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--verde);color:var(--oliva);border:1px solid var(--oliva);font-size:9.5px;font-weight:700;padding:0 6px;border-radius:999px;white-space:nowrap;letter-spacing:.2px}
+.fs-sizes button.ok1{margin-top:6px}
+.fs-sizes button.rec::after{content:"Ideal";position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--carbon);color:#fff;font-size:9.5px;font-weight:600;padding:1px 6px;border-radius:999px;white-space:nowrap;letter-spacing:.2px}
+.fs-sizes button.rec{margin-top:6px}
+.fs-custom{display:none;margin-top:12px}
+.fs-custom.on{display:grid}
+.fs-rot.fs-rot-big{width:100%;margin-top:14px;border:1.5px solid var(--linea);background:var(--blanco);border-radius:12px;padding:12px;color:var(--carbon);font-size:15px;font-weight:700;justify-content:flex-start;gap:10px;text-align:left}
+.fs-rot.fs-rot-big[aria-pressed=true]{border-color:var(--oliva);background:var(--verde)}
+.fs-rot-big .ic{flex:0 0 30px;height:30px;border-radius:8px;background:var(--oliva);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
+.fs-rot-big small{display:block;font-size:12px;font-weight:500;color:#76766a;margin-top:1px}
+.fs-rot{margin-top:10px;border:0;background:none;color:var(--oliva);font-weight:600;font-size:13.5px;cursor:pointer;padding:4px 0;display:inline-flex;gap:6px;align-items:center}
+.fs-draw .fs-card{padding:12px}
+.fs-svgbox{width:100%;background:var(--crema);border-radius:12px;overflow:hidden}
+.fs-svgbox svg{display:block;width:100%;height:auto;max-height:62vh}
+.fs-status{display:flex;align-items:flex-start;gap:10px;margin:12px 2px 4px}
+.fs-badge{flex:0 0 auto;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.5px}
+.fs-badge.ok{background:var(--verde);color:var(--oliva);border:1.5px solid var(--oliva)}
+.fs-badge.mid{background:var(--crema);color:var(--carbon);border:1.5px solid #C9C9A8}
+.fs-badge.bad{background:var(--carbon);color:#fff;border:1.5px solid var(--carbon)}
+.fs-msg{font-size:14px;color:var(--texto)}
+.fs-msg ul{margin:6px 0 0;padding-left:18px}
+.fs-msg li{margin:2px 0}
+.fs-result{margin-top:12px;border-top:1px solid var(--linea);padding-top:12px;display:grid;gap:10px}
+.fs-sum{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.fs-sum .m{font-size:13px;color:var(--texto)}
+.fs-sum .m b{display:block;font-size:22px;color:var(--carbon);line-height:1.1}
+.fs-price{text-align:right}
+.fs-price .p{font-size:22px;font-weight:700;color:var(--carbon);line-height:1.1}
+.fs-price .t{font-size:13px;color:var(--oliva);font-weight:600}
+.fs-price .c{font-size:12px;color:#7b7b6c}
+.fs-btns{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:520px){.fs-btns{grid-template-columns:1fr 1fr}}
+.fs-btn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 16px;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;border:1.5px solid var(--carbon);text-align:center}
+.fs-btn.pri{background:#000;color:#fff;border-color:#000}
+.fs-btn.sec{background:var(--blanco);color:var(--carbon)}
+.fs-btn.sec svg{width:18px;height:18px}
+.fs-copy{border:0;background:none;color:var(--oliva);font-weight:600;font-size:13px;cursor:pointer;justify-self:center;padding:4px}
+.fs-foot{font-size:12px;color:#7b7b6c;margin-top:4px;text-align:center}
+.fs-proto{display:inline-block;background:var(--verde);color:var(--oliva);font-size:11px;font-weight:700;letter-spacing:.6px;padding:3px 9px;border-radius:999px;text-transform:uppercase;margin-bottom:10px}
+.fs-proto,.fs-head{display:none}.fs-wrap{padding:4px 0 8px}.fs-sub{margin-top:0}body{background:#fff}
+/* estilo web Finia (2-dic): texto #4A4848, botones con esquinas de 8 px como "Agregar al carrito" */
+body{color:#4A4848}
+.fs-btn{border-radius:8px!important;font-weight:500}
+.fs-btn.pri{font-size:16px}
+.fs-sizes button{border-radius:8px}
+.fs-sum{align-items:baseline;flex-wrap:nowrap}
+.fs-sum .m b{font-size:28px;font-weight:700;color:#4A4848;line-height:1.1}
+.fs-price .p{font-size:28px;font-weight:400;color:#4A4848;line-height:1.1;white-space:nowrap}
+.fs-pay{display:flex;flex-wrap:wrap;gap:8px}
+.fs-pay span{background:#E9E6DC;color:#69693F;border-radius:6px;padding:7px 10px;font-size:14px;font-weight:500;line-height:1.2}
+.fs-pay span b{font-weight:700}
+.fs-field{justify-content:space-between}
+.fs-pay.nada span{background:none;padding:0;color:#7b7b6c}
+@media(max-width:420px){.fs-sum .m b,.fs-price .p{font-size:24px}.fs-pay span{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<div class="fs-wrap" id="finia-sim">
+  <span class="fs-proto">Prototipo v3 · no publicado</span>
+  <div class="fs-head">
+    
+    <h1>¿Qué medida de alfombra necesito?</h1>
+  </div>
+  <p class="fs-sub">Elegí el ambiente, poné las medidas de tus muebles y mirá cómo queda la alfombra a escala, vista desde arriba.</p>
+
+  <div class="fs-grid">
+    <section class="fs-card" aria-labelledby="st1">
+      <p class="fs-step" id="st1"><i>1</i>Elegí el ambiente</p>
+      <div class="fs-amb" id="amb"></div>
+    </section>
+
+    <div class="fs-draw">
+      <div class="fs-card">
+        <div class="fs-svgbox" id="svgbox" role="img" aria-label="Dibujo a escala del ambiente con la alfombra"></div>
+        <div class="fs-status" id="status"></div>
+        <div class="fs-result">
+          <div class="fs-sum">
+            <div class="m"><b id="rMed">—</b><span id="rLine" hidden></span></div>
+            <div class="fs-price" id="rPrice"></div>
+          </div>
+          <div class="fs-pay" id="rPay"></div>
+          <div class="fs-btns">
+            <a class="fs-btn pri" id="btnVer" href="#" target="_blank" rel="noopener">Elegir esta medida</a>
+            <a class="fs-btn sec" id="btnWa" href="https://wa.me/message/4SBI3YFJH2UGM1" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.2-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+              Asesoramiento por WhatsApp</a>
+          </div>
+          <button class="fs-copy" id="btnCopy" type="button">Copiar mi medida para mandarla por WhatsApp</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="fs-card" aria-labelledby="st2">
+      <p class="fs-step" id="st2"><i>2</i>Poné tus medidas</p>
+      <div id="fields"></div>
+    </section>
+
+    <section class="fs-card" aria-labelledby="st3">
+      <p class="fs-step" id="st3"><i>3</i>Elegí la alfombra</p>
+      <div class="fs-lines" id="lines"></div>
+      <div class="fs-tip" id="tip"></div>
+      <p class="fs-step" style="margin-top:16px">Medida</p>
+      <div class="fs-sizes" id="sizes"></div>
+      <div class="fs-fields fs-custom" id="custom"></div>
+      <button class="fs-rot fs-rot-big" id="btnRot" type="button" aria-pressed="false"><span class="ic">↻</span><span>Girar la alfombra<small>Probala en el otro sentido</small></span></button>
+    </section>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var BASE = "https://www.finiahome.com.ar";
+var WA = "https://wa.me/message/4SBI3YFJH2UGM1";
+
+/* ---------- Datos (finia-web §3 + preventa en la web, 28-nov-2026) ---------- */
+var LINES = {
+  lana:{name:"Lana reciclada lavable", sub:"Mendoza, Salta, Chaco… Van al lavarropas", sw:"#E9E6DC", pat:"lana",
+    url:"/alfombras/lavables/lana-reciclada/", urlMed:"/alfombras/a-medida/lana-lavable-a-medida/", medida:true, maxCorto:260,
+    sizes:[[150,200,583000],[150,300,825600],[200,200,744700],[200,300,1068300],[260,200,938900],[260,300,1359500],[260,400,1780100]],
+    pas:[[60,150,243200],[60,200,291800],[60,260,350000],[80,150,291800],[80,200,356500],[80,260,434100],[100,150,340300],[100,200,421200],[100,260,518300]]},
+  yute:{name:"Yute y sisal", sub:"Lino de yute o sisal, con antideslizante", sw:"#69693F", pat:"yute",
+    url:"/alfombras/a-medida/yute-y-sisal-a-medida/", urlMed:"/alfombras/a-medida/yute-y-sisal-a-medida/", medida:true, redonda:true,
+    sizes:[[160,230,1290800],[200,300,2043000],[250,350,2934600],[300,400,3988400]],
+    pas:[[80,200,616400],[80,300,875800],[80,400,1135200],[80,500,1394600],[90,200,681300],[90,300,973100],[90,400,1264900],[90,500,1556700],[100,200,746100],[100,300,1070300],[100,400,1394600],[100,500,1718800]]},
+  persa:{name:"Persas lavables", sub:"Persa a pedido en lana reciclada", sw:"#3F3D38", pat:"persa",
+    url:"/alfombras/a-medida/persas-a-medida/", urlMed:"/alfombras/a-medida/persas-a-medida/", medida:true, maxCorto:260,
+    sizes:[[200,200,732000],[200,250,762000],[200,300,792000]], pas:[]},
+  sint:{name:"Sintéticas lavables", sub:"Preventa: polipropileno y PET, interior y exterior", sw:"#F5F2EB", pat:"sint",
+    url:"/preventa/", urlMed:"/preventa/", medida:false, desde:true,
+    sizes:[[160,230,1137125],[200,300,1786875],[250,350,2557125],[300,400,3467375]], pas:[]}
+};
+var CAMAS = {"1 plaza (80X190)":[80,190],"1 ½ plaza (100X190)":[100,190],"2 plazas (140X190)":[140,190],"Queen (160X200)":[160,200],"King (180X200)":[180,200],"Super king (200X200)":[200,200]};
+
+var AMB = [
+  {id:"living",name:"Living",ico:'<path d="M4 13v-3a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M3 13h18v4H3z"/><path d="M5 17v2M19 17v2"/>'},
+  {id:"comedor",name:"Comedor",ico:'<rect x="5" y="9" width="14" height="6" rx="1"/><rect x="6" y="4" width="4" height="3"/><rect x="14" y="4" width="4" height="3"/><rect x="6" y="17" width="4" height="3"/><rect x="14" y="17" width="4" height="3"/>'},
+  {id:"redonda",name:"Mesa redonda",ico:'<circle cx="12" cy="12" r="5"/><rect x="10" y="2.5" width="4" height="3"/><rect x="10" y="18.5" width="4" height="3"/><rect x="2.5" y="10" width="3" height="4"/><rect x="18.5" y="10" width="3" height="4"/>'},
+  {id:"dormitorio",name:"Dormitorio",ico:'<rect x="5" y="3" width="14" height="18" rx="1.5"/><rect x="7" y="5" width="4" height="3" rx="1"/><rect x="13" y="5" width="4" height="3" rx="1"/><path d="M5 10h14"/>'},
+  {id:"pasillo",name:"Pasillo",ico:'<path d="M3 7h18M3 17h18"/><rect x="6" y="9.5" width="12" height="5" rx=".5"/>'},
+  {id:"cocina",name:"Cocina",ico:'<rect x="3" y="3" width="18" height="6"/><circle cx="9" cy="6" r="1.5"/><rect x="6" y="12" width="12" height="4" rx=".5"/>'},
+  {id:"antebano",name:"Antebaño",ico:'<rect x="4" y="3" width="16" height="6" rx="1"/><ellipse cx="12" cy="6" rx="3.5" ry="1.8"/><rect x="5" y="13" width="14" height="6" rx=".5"/>'},
+  {id:"entrada",name:"Entrada",ico:'<path d="M2 4h6M16 4h6"/><path d="M16 4v8"/><path d="M8 4a8 8 0 0 0 8 8" stroke-dasharray="2 2"/><rect x="6" y="14" width="12" height="7" rx=".5"/>'},
+  {id:"galeria",name:"Galería",ico:'<path d="M2 3h20"/><rect x="4" y="6" width="16" height="13" rx=".5"/><rect x="8" y="8" width="8" height="3" rx="1"/><rect x="10" y="13" width="4" height="3"/><circle cx="3" cy="21.5" r=".9"/><circle cx="12" cy="21.5" r=".9"/><circle cx="21" cy="21.5" r=".9"/>'}
+];
+
+var TIPS = {
+  living:"<b>Nuestro consejo:</b> en living la <b>lana reciclada</b> funciona perfecto (es lavable, ideal con chicos y mascotas). Si buscás fibra natural, yute o sisal.",
+  comedor:"<b>Nuestro consejo:</b> en comedor van primero las <b>sintéticas de preventa</b>: firmes, no se traban con las sillas y son 100% lavables. Después, <b>sisal</b> en un tono más oscuro.",
+  redonda:"<b>Nuestro consejo:</b> mesa redonda, alfombra redonda. Se hacen <b>a medida</b> en yute y sisal.",
+  dormitorio:"<b>Nuestro consejo:</b> en el cuarto van muy bien la <b>preventa</b> y el <b>Lino de yute</b>, que es suavecito. Que la cama la pise desde los 2/3.",
+  pasillo:"<b>Nuestro consejo:</b> hasta 260 de largo, <b>Mendoza o Salta</b> (lana reciclada). Más largo, <b>Lino de yute o sisal</b>, que es más firme y no se dobla.",
+  cocina:"<b>Nuestro consejo:</b> un pasillo de <b>lana reciclada</b> se lava en el lavarropas, ideal para la cocina. Puede ir a lo largo de toda la mesada o solo frente a la bacha.",
+  antebano:"<b>Nuestro consejo:</b> en el antebaño, <b>lana reciclada</b>: se lava en el lavarropas. El largo acompaña el mueble del baño.",
+  entrada:"<b>Nuestro consejo:</b> para la entrada, <b>sisal</b> (más firme, para mucho tránsito) o las <b>sintéticas</b>, aptas interior y exterior. Más ancha que la puerta: 20 cm de cada lado.",
+  galeria:"<b>Nuestro consejo:</b> en galería y balcón van las <b>sintéticas</b>: aptas interior y exterior, no absorben y se lavan con manguera. Que todos los muebles queden arriba."
+};
+var ALLOW = {antebano:["lana","yute"], entrada:["yute","sint"], galeria:["sint"]};
+var DEF_LINE = {living:"lana",comedor:"sint",redonda:"yute",dormitorio:"yute",pasillo:"lana",cocina:"lana",antebano:"lana",entrada:"yute",galeria:"sint"};
+
+
+/* ---------- Modo ficha: medidas y precios del producto ---------- */
+if(window.FSIM){
+  (function(){
+    var k=FSIM.linea, L=LINES[k];
+    L.sizes=FSIM.sizes; L.pas=FSIM.pas; L.redonda=false; L.medida=!!FSIM.medida; L.desde=false; if(FSIM.nombre){ L.name=FSIM.nombre; L.sub=FSIM.medida?"Medidas de esta alfombra o a medida":"Medidas de esta alfombra"; }
+    var only={}; only[k]=L; LINES=only;
+    for(var a in DEF_LINE) DEF_LINE[a]=k;
+  })();
+}
+
+/* ---------- Estado ---------- */
+var S = {
+  amb:"living", line:"lana", sel:"rec", rot:false, custom:null,
+  v:{sofa:220, mesaR:60, frente:0, livX:450, livY:500,
+     mueble:100, puerta:90, entA:220, entL:150, entPasa:"no", galSofa:200, galArm:2, galMesa:60, galX:500, galY:400,
+     mesaL:180, mesaA:90, sillas:6, comX:420, comY:450,
+     diam:120, sillasR:4, redX:400, redY:400,
+     cama:"Queen (160X200)", dorX:380, dorY:420,
+     pasL:350, pasA:110,
+     mesada:260, cocA:250}
+};
+
+/* precarga por URL: ?ambiente=living&linea=yute&medida=200x300 */
+(function(){
+  try{
+    var q = new URLSearchParams((window.FSIM&&FSIM.q)||"");
+    var a = q.get("ambiente"); if(a && AMB.some(function(x){return x.id===a;})) S.amb=a;
+    S.line = DEF_LINE[S.amb];
+    var l = q.get("linea"); if(l && LINES[l]) S.line=l;
+    var m = (q.get("medida")||"").toLowerCase().match(/^(\d+)x(\d+)$/);
+    if(m) S.preset=[+m[1],+m[2]];
+  }catch(e){}
+})();
+
+/* ---------- Utilidades ---------- */
+function $(id){return document.getElementById(id);}
+function fmt(n){return "$"+Math.round(n).toLocaleString("es-AR");}
+function up10(n){return Math.ceil(n/10)*10;}
+function dn10(n){return Math.floor(n/10)*10;}
+function med(a,b){return a+"X"+b;}
+function isPas(){return S.amb==="pasillo"||S.amb==="cocina"||S.amb==="antebano";}
+function isRound(){return S.amb==="redonda";}
+function list(){ var L=LINES[S.line]; if(S.amb==="entrada") return L.sizes.concat(L.pas); return isPas()?L.pas:(isRound()?[]:L.sizes); }
+var PASO=45; // cm de paso entre sillón y mesa ratona (estándar de diseño: 40 a 45)
+
+/* ---------- Necesidad según las reglas de las placas guía ---------- */
+function need(){
+  var v=S.v, n={};
+  if(S.amb==="living"){
+    // 20 cm bajo las patas delanteras + paso + mesa + lo mismo del otro lado (si hay lugar)
+    n.far=PASO;
+    if(v.frente>0) n.far=Math.max(0,Math.min(PASO,v.frente-PASO-v.mesaR-10));
+    n.x=v.sofa+40; n.y=20+PASO+v.mesaR+n.far;
+    if(v.frente>0) n.maxY=v.frente+20-10;
+    n.room=[v.livX,Math.max(v.livY, v.frente>0?v.frente+150:0)];
+  }else if(S.amb==="comedor"){
+    n.x=v.mesaL+140; n.y=v.mesaA+140; n.min=[v.mesaL+120,v.mesaA+120];
+    n.room=[v.comX,v.comY];
+  }else if(S.amb==="redonda"){
+    n.x=n.y=v.diam+140; n.min=[v.diam+120,v.diam+120];
+    n.room=[v.redX,v.redY];
+  }else if(S.amb==="dormitorio"){
+    var c=CAMAS[v.cama]; n.bw=c[0]; n.bl=c[1];
+    n.x=c[0]+120; n.ix=c[0]+160; n.y=Math.round(c[1]*2/3)+60; n.iy=n.y+20;
+    n.room=[v.dorX,v.dorY];
+  }else if(S.amb==="pasillo"){
+    n.w=v.pasA-20; n.l=v.pasL-40; n.room=[v.pasL,v.pasA];
+  }else if(S.amb==="antebano"){
+    n.w=60; n.l=v.mueble; n.room=[v.mueble+80,220];
+  }else if(S.amb==="entrada"){
+    // mínimo: puerta + 20 cm por lado; máximo: casi todo el ancho del ingreso (15 cm a cada pared)
+    n.x=v.puerta+40; n.xmax=Math.max(n.x,v.entA-30); n.y=v.entL; n.gap=(v.entPasa==="si")?10:v.puerta+10;
+    n.room=[Math.max(v.entA,v.puerta+40), n.gap+v.entL+60];
+  }else if(S.amb==="galeria"){
+    var mw=Math.min(120,v.galSofa*0.55), arms=v.galArm|0;
+    n.fw=Math.max(v.galSofa, mw+arms*(35+75)+ (arms===1?0:0));
+    n.x=n.fw+40; n.y=20+90+PASO+v.galMesa+PASO;
+    n.room=[v.galX,v.galY];
+  }else{ // cocina
+    n.w=60; n.l=v.mesada-20; n.room=[v.mesada+60,v.cocA];
+  }
+  return n;
+}
+
+/* ---------- Recomendación ---------- */
+var ROOMK={living:["livX","livY"],comedor:["comX","comY"],redonda:["redX","redY"],dormitorio:["dorX","dorY"],galeria:["galX","galY"]};
+S.rs={};
+function roomOn(){ var k=ROOMK[S.amb]; if(!k) return true; return !!(S.rs[k[0]]||S.rs[k[1]]); }
+function markRoom(key,ok){ for(var a in ROOMK) if(ROOMK[a].indexOf(key)>=0) S.rs[key]=ok; }
+function fitsRoom(x,y,room){ return !room || !roomOn() || (x<=room[0]-40 && y<=room[1]-40); }
+function recommend(n){
+  var L=LINES[S.line], sizes=list(), best=null;
+  if(isPas()){
+    // ancho: el más grande que deja ~10-15 cm por lado; largo: el más largo que entra
+    sizes.forEach(function(s){
+      var w=s[0], l=s[1];
+      if(w<=n.w+5 && l<=n.l+10){
+        var sc = w*1000 + l;
+        if(!best || sc>best.sc) best={w:w,l:l,p:s[2],sc:sc,std:true};
+      }
+    });
+    // si queda muy corto (más de 80 cm menos que lo ideal), mejor a medida
+    if(best && (n.l-best.l>80 || n.w-best.w>25)) best.weak=true;
+    if(!best || best.weak){
+      var cw=Math.max(40,dn10(n.w+5)), cl=dn10(n.l);
+      var cust={w:cw,l:cl,std:false};
+      if(!best) return cust;
+      best.alt=cust;
+    }
+    return best;
+  }
+  if(isRound()) return {w:up10(n.x),l:up10(n.y),std:false,round:true};
+  if(S.amb==="entrada"){
+    sizes.forEach(function(s){
+      var a=Math.min(s[0],s[1]), b=Math.max(s[0],s[1]);
+      [[a,b],[b,a]].forEach(function(o){
+        if(o[0]>=n.x && o[0]<=n.xmax && o[1]>=n.y-30 && o[1]<=n.y+40){
+          var sc=Math.abs(o[1]-n.y)+(n.xmax-o[0])/3; // cuanto más ancho cubre, mejor
+          if(!best || sc<best.sc) best={w:o[0],l:o[1],p:s[2],sc:sc,std:true};
+        }
+      });
+    });
+    if(best) return best;
+    if(!L.medida){ // línea sin "a medida": la estándar más chica que cubre el ancho
+      sizes.forEach(function(s){ var a=Math.min(s[0],s[1]), b=Math.max(s[0],s[1]);
+        [[a,b],[b,a]].forEach(function(o){ if(o[0]>=n.x && o[0]<=n.xmax+30 && (!best || o[0]*o[1]<best.a)) best={w:o[0],l:o[1],p:s[2],a:o[0]*o[1],std:true}; }); });
+      if(best) return best;
+    }
+    return {w:Math.max(up10(n.x),dn10(n.xmax)),l:dn10(n.y),std:false};
+  }
+  sizes.forEach(function(s){
+    [[s[0],s[1]],[s[1],s[0]]].forEach(function(o){
+      if(o[0]>=n.x && o[1]>=n.y && (!n.maxY || o[1]<=n.maxY) && fitsRoom(o[0],o[1],n.room)){
+        var a=o[0]*o[1];
+        if(!best || a<best.a) best={w:o[0],l:o[1],p:s[2],a:a,std:true,rot:o[0]!==s[0]||o[0]===o[1]?false:true,base:s};
+      }
+    });
+  });
+  if(best) return best;
+  var cx=up10(n.x), cy=up10(n.y);
+  if(n.room && roomOn()){ cx=Math.min(cx,dn10(n.room[0]-40)); cy=Math.min(cy,dn10(n.room[1]-40)); }
+  if(n.maxY) cy=Math.min(cy,dn10(n.maxY));
+  return {w:cx,l:cy,std:false};
+}
+
+/* ---------- Alfombra elegida ---------- */
+function chosen(n,rec){
+  var r;
+  if(S.sel==="rec"){ r={w:rec.w,l:rec.l,p:rec.p,std:rec.std,round:rec.round}; }
+  else if(S.sel==="custom"){
+    if(!S.custom) S.custom={w:rec.w,l:rec.l};
+    r={w:S.custom.w,l:S.custom.l,std:false,round:isRound()};
+  }else{
+    var s=list()[S.sel];
+    if(!s){S.sel="rec";return chosen(n,rec);}
+    r={w:s[0],l:s[1],p:s[2],std:true};
+    if(S.amb==="entrada"){
+      var a0=Math.min(s[0],s[1]), b0=Math.max(s[0],s[1]);
+      if(b0<=n.xmax+30 && Math.abs(a0-n.y)<Math.abs(b0-n.y)){ r.w=b0; r.l=a0; } else { r.w=a0; r.l=b0; }
+    }else if(!isPas()){
+      // orientación automática: el lado largo acompaña lo que más necesita
+      var a=Math.max(s[0],s[1]), b=Math.min(s[0],s[1]);
+      if(n.x>=n.y){r.w=a;r.l=b;}else{r.w=b;r.l=a;}
+    }
+  }
+  // en pasillo: w = ancho, l = largo -> en el dibujo X = largo
+  if(isPas()) r={x:r.l,y:r.w,w:r.w,l:r.l,p:r.p,std:r.std};
+  else r.x=r.w, r.y=r.l;
+  if(S.rot && !r.round){ var t=r.x; r.x=r.y; r.y=t; }
+  return r;
+}
+
+/* ---------- Evaluación ---------- */
+function evaluate(n,r){
+  var v=S.v, notes=[], lvl=2, lbl0=null; // 2 ideal, 1 justo, 0 no
+  function set(l){ if(l<lvl) lvl=l; }
+  if(S.amb==="living"){
+    var side=(r.x-v.sofa)/2;
+    if(side>=20) notes.push("Sobresale <b>"+Math.round(side)+" cm</b> a cada lado del sillón (lo ideal es 20 cm o más).");
+    else if(side>=10){ notes.push("Sobresale <b>"+Math.round(side)+" cm</b> a cada lado del sillón: va bien, pero lo ideal es 20 cm o más."); set(1); }
+    else if(side>=0){ notes.push("Sobresale solo <b>"+Math.round(side)+" cm</b> a cada lado del sillón: <b>queda muy justa</b>. Mínimo 10 cm por lado, ideal 20 cm o más."); set(0); lbl0="Muy justa"; }
+    else { notes.push("Es <b>más angosta que el sillón</b>: va a quedar chica y los muebles “flotando”."); set(0); }
+    var far=r.y-20-PASO-v.mesaR;
+    if(far<0){ notes.push("Es <b>corta</b>: con "+PASO+" cm de paso, la mesa ratona queda afuera."); set(0); }
+    else{
+      notes.push("El sillón la pisa con las <b>patas delanteras</b> y quedan <b>"+PASO+" cm</b> de paso hasta la mesa ratona.");
+      if(far>=PASO) notes.push("Del otro lado de la mesa sobresale <b>"+Math.round(far)+" cm</b> (lo ideal: lo mismo que el paso, "+PASO+" cm).");
+      else if(v.frente>0 && far>=n.far) notes.push("Del otro lado de la mesa sobresale <b>"+Math.round(far)+" cm</b>: es lo que permite tu espacio.");
+      else if(far>=15){ notes.push("Del otro lado de la mesa sobresale solo <b>"+Math.round(far)+" cm</b>: lo ideal es "+PASO+" cm, si el espacio lo permite."); set(1); }
+      else { notes.push("La mesa ratona entra <b>justo</b>: casi no sobresale del otro lado."); set(1); }
+    }
+    if(v.frente>0){
+      var hasta=v.frente-(r.y-20);
+      if(hasta<0){ notes.push("<b>No entra</b>: llega más allá del mueble de enfrente."); set(0); }
+      else if(hasta<10){ notes.push("Queda <b>pegada</b> al mueble de enfrente: mejor dejar 10 cm o más."); set(1); }
+      else notes.push("Quedan <b>"+Math.round(hasta)+" cm</b> de piso hasta el mueble de enfrente.");
+    }
+  }else if(S.amb==="comedor"||S.amb==="redonda"){
+    var sx = S.amb==="comedor" ? (r.x-v.mesaL)/2 : (r.x-v.diam)/2;
+    var sy = S.amb==="comedor" ? (r.y-v.mesaA)/2 : (r.y-v.diam)/2;
+    var m=Math.min(sx,sy);
+    if(m>=70) notes.push("Quedan <b>"+Math.round(m)+" cm</b> o más por lado: las sillas siguen arriba aunque las corras.");
+    else if(m>=60){ notes.push("Quedan <b>"+Math.round(m)+" cm</b> por lado: justo. Lo ideal es 70 cm, así las sillas no se traban al correrlas."); set(1); }
+    else { notes.push("Quedan solo <b>"+Math.max(0,Math.round(m))+" cm</b> por lado: al correr las sillas, las patas se salen de la alfombra. Lo ideal es 70 cm."); set(0); }
+    if(S.amb==="redonda" && !r.round){ notes.push("Para mesa redonda queda mejor una alfombra <b>redonda</b>."); set(1); }
+  }else if(S.amb==="dormitorio"){
+    var sd=(r.x-n.bw)/2, foot=r.y-Math.round(n.bl*2/3);
+    if(sd>=80) notes.push("Sobresale <b>"+Math.round(sd)+" cm</b> a cada lado de la cama: ideal.");
+    else if(sd>=60){ notes.push("Sobresale <b>"+Math.round(sd)+" cm</b> a cada lado de la cama (mínimo 60, ideal 80: si es más, mucho mejor)."); }
+    else if(sd>=30){ notes.push("Sobresale solo <b>"+Math.round(sd)+" cm</b> a cada lado: al bajarte de la cama vas a pisar el piso. Mínimo 60 cm."); set(1); }
+    else { notes.push("Casi no sobresale de la cama: <b>queda chica</b>. Mínimo 60 cm por lado."); set(0); }
+    if(foot>=60) notes.push("La cama la pisa desde los <b>2/3</b> y sobresale <b>"+Math.round(foot)+" cm</b> a los pies.");
+    else if(foot>=30){ notes.push("A los pies sobresale <b>"+Math.round(foot)+" cm</b>: mejor 60 cm o más (80 si tenés banqueta)."); set(1); }
+    else { notes.push("A los pies casi no sobresale: <b>queda corta</b>."); set(0); }
+  }else if(S.amb==="pasillo"){
+    var lat=(v.pasA-r.y)/2, ends=(v.pasL-r.x)/2;
+    if(lat<0){ notes.push("Es <b>más ancha que el pasillo</b>: no entra."); set(0); }
+    else if(lat<10){ notes.push("Quedan <b>"+Math.round(lat)+" cm</b> a cada lado: muy pegada a las paredes. Lo ideal es 10 a 20 cm."); set(1); }
+    else if(lat<=20) notes.push("Quedan <b>"+Math.round(lat)+" cm</b> a cada lado: ideal (10 a 20 cm).");
+    else { notes.push("Quedan <b>"+Math.round(lat)+" cm</b> a cada lado: va a quedar angosta. Lo ideal es 10 a 20 cm."); set(1); }
+    if(ends<0){ notes.push("Es <b>más larga que el pasillo</b>."); set(0); }
+    else if(ends<20) notes.push("Llega casi de punta a punta: también se puede hacer <b>del mismo largo que el pasillo</b>.");
+    else if(ends<=60) notes.push("Quedan <b>"+Math.round(ends)+" cm</b> libres en cada punta (ideal 20 cm o un poco más si abre alguna puerta).");
+    else { notes.push("Quedan <b>"+Math.round(ends)+" cm</b> libres en cada punta: podría ser más larga. Lo ideal es 20 cm, o un poco más si abre alguna puerta."); set(1); }
+    if(S.line==="lana" && r.l>260) notes.push("En lana reciclada los pasillos van hasta 260 de largo; más largo conviene <b>Lino de yute o sisal</b>.");
+  }else if(S.amb==="antebano"){
+    var dif=r.x-v.mueble;
+    if(dif>15){ notes.push("Es <b>"+Math.round(dif)+" cm más larga</b> que el mueble: lo ideal es que acompañe el largo del mueble."); set(1); }
+    else if(dif>=-20) notes.push("Acompaña el <b>largo del mueble</b>: ideal.");
+    else if(r.x>=60){ notes.push("Es más corta que el mueble: queda <b>frente a la bacha</b>. También queda bien."); }
+    else { notes.push("Es muy corta para el antebaño."); set(1); }
+    if(r.y>90){ notes.push("Es ancha para un antebaño: lo común es 50 a 80 cm."); set(1); }
+  }else if(S.amb==="entrada"){
+    var lado=(r.x-v.puerta)/2;
+    if(lado>=20) notes.push("Es más ancha que la puerta: sobresale <b>"+Math.round(lado)+" cm</b> de cada lado (mínimo 20 cm).");
+    else if(lado>=0){ notes.push("Sobresale solo <b>"+Math.round(lado)+" cm</b> de cada lado de la puerta: lo ideal es 20 cm."); set(1); }
+    else { notes.push("Es <b>más angosta que la puerta</b>: va a quedar chica."); set(0); }
+    var pared=(v.entA-r.x)/2;
+    if(pared<0){ notes.push("Es <b>más ancha que el ingreso</b>: no entra."); set(0); }
+    else if(pared<10){ notes.push("Queda <b>pegada a las paredes</b>: mejor dejar 10 a 20 cm a cada lado."); set(1); }
+    else if(pared<=25) notes.push("Cubre <b>casi todo el ancho</b> del ingreso: quedan "+Math.round(pared)+" cm a cada pared.");
+    if(Math.abs(r.x-r.y)<=20) notes.push("Es casi <b>cuadrada</b>: queda muy bien en ingresos amplios.");
+    var dl=r.y-v.entL;
+    if(dl>40){ notes.push("Es <b>"+Math.round(dl)+" cm más larga</b> de lo que querés cubrir."); set(1); }
+    else if(dl<-30){ notes.push("Cubre <b>"+Math.round(-dl)+" cm menos</b> de lo que querés cubrir."); set(1); }
+    else notes.push("Cubre el largo que querés.");
+    if(v.entPasa==="si") notes.push("Chequeá que la puerta <b>pase por encima</b> sin trabarse (mirá la luz entre la puerta y el piso).");
+    else notes.push("Va <b>después del recorrido de la puerta</b>, dejando unos cm libres.");
+  }else if(S.amb==="galeria"){
+    var gs=(r.x-n.fw)/2, gfar=r.y-20-90-PASO-v.galMesa;
+    if(gs>=20) notes.push("Todos los muebles quedan arriba y sobresale <b>"+Math.round(gs)+" cm</b> de cada lado.");
+    else if(gs>=0){ notes.push("Los muebles entran <b>justo</b> a lo ancho: lo ideal es que sobresalga 20 cm de cada lado."); set(1); }
+    else { notes.push("Es <b>más angosta que los muebles</b>: los sillones quedan afuera."); set(0); }
+    if(gfar>=PASO) notes.push("La mesa queda en el medio y sobresale <b>"+Math.round(gfar)+" cm</b> del otro lado.");
+    else if(gfar>=0){ notes.push("La mesa entra, pero del otro lado sobresale solo <b>"+Math.round(gfar)+" cm</b>: lo ideal es "+PASO+"."); set(1); }
+    else { notes.push("Es <b>corta</b>: la mesa queda afuera."); set(0); }
+  }else{ // cocina
+    var cov=r.x/v.mesada;
+    if(r.x>v.mesada+10){ notes.push("Es <b>más larga que la mesada</b>."); set(1); }
+    else if(cov>=.8) notes.push("Acompaña <b>toda la mesada</b>.");
+    else if(r.x>=80) notes.push("Va <b>frente a la bacha</b>, no a lo largo de toda la mesada. Las dos opciones quedan bien.");
+    else { notes.push("Es muy corta para la cocina."); set(1); }
+    if(r.y>90){ notes.push("Es ancha para una cocina: lo común es 60 a 80 cm."); set(1); }
+  }
+  // paredes
+  if(n.room && roomOn()){
+    var gx=(n.room[0]-r.x)/2, gy=(n.room[1]-r.y)/2, g=Math.min(gx,gy);
+    if(["pasillo","cocina","antebano","entrada"].indexOf(S.amb)<0){
+      if(g<0){ notes.push("<b>No entra</b> en el ambiente que pusiste ("+med(n.room[0],n.room[1])+"): la alfombra ocupa "+med(r.x,r.y)+" y conviene dejar 20 cm de piso a cada lado. Revisá la medida del ambiente o elegí una más chica."); set(0); }
+      else if(g<20){ notes.push("Queda a menos de 20 cm de la pared: lo ideal es dejar 20 a 40 cm de piso a la vista."); set(1); }
+    }
+  }
+  if(S.amb==="living" && (r.x-v.sofa)/2<20) notes.push("Cuanto más grande es la alfombra, <b>más amplio se ve el ambiente</b>. Si tenés espacio, siempre es mejor que sobre a que falte.");
+  return {lvl:lvl,notes:notes,lbl0:(lvl===0?lbl0:null)};
+}
+
+/* ---------- Dibujo SVG ---------- */
+function rect(x,y,w,h,cls,extra){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" class="'+cls+'" '+(extra||"")+'/>';}
+function txt(x,y,s,cls,extra){return '<text x="'+x+'" y="'+y+'" class="'+(cls||"")+'" '+(extra||"")+'>'+s+'</text>';}
+
+function patterns(){
+  return '<defs>'+
+  '<pattern id="p-lana" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#CDB99A"/><rect width="24" height="4" fill="#B9A27F"/><rect y="12" width="24" height="1.5" fill="#3F3D38" opacity=".35"/></pattern>'+
+  '<pattern id="p-yute" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#BFA170"/><path d="M0 2h8M0 6h8" stroke="#A88B5C" stroke-width="1.2"/><path d="M2 0v8M6 0v8" stroke="#CDB283" stroke-width=".8"/></pattern>'+
+  '<pattern id="p-sint" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#D2C3A5"/><rect width="20" height="1.3" fill="#3F3D38" opacity=".55"/><rect y="10" width="20" height="4" fill="#C3B290"/></pattern>'+
+  '<pattern id="p-persa" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#8E7A66"/><path d="M15 3l12 12-12 12L3 15z" fill="none" stroke="#C9B79C" stroke-width="1.6"/><circle cx="15" cy="15" r="3" fill="#69693F"/></pattern>'+
+  '</defs>';
+}
+function dimH(x1,x2,y,label,fs){ // cota horizontal
+  return '<g class="dim"><line x1="'+x1+'" y1="'+y+'" x2="'+x2+'" y2="'+y+'"/><line x1="'+x1+'" y1="'+(y-fs*.4)+'" x2="'+x1+'" y2="'+(y+fs*.4)+'"/><line x1="'+x2+'" y1="'+(y-fs*.4)+'" x2="'+x2+'" y2="'+(y+fs*.4)+'"/>'+
+    txt((x1+x2)/2,y-fs*.35,label,"dimt",'text-anchor="middle"')+'</g>';
+}
+function dimV(y1,y2,x,label,fs){
+  var cx=x-fs*.35, cy=(y1+y2)/2;
+  return '<g class="dim"><line x1="'+x+'" y1="'+y1+'" x2="'+x+'" y2="'+y2+'"/><line x1="'+(x-fs*.4)+'" y1="'+y1+'" x2="'+(x+fs*.4)+'" y2="'+y1+'"/><line x1="'+(x-fs*.4)+'" y1="'+y2+'" x2="'+(x+fs*.4)+'" y2="'+y2+'"/>'+
+    txt(cx,cy,label,"dimt",'text-anchor="middle" transform="rotate(-90 '+cx+' '+cy+')"')+'</g>';
+}
+function chair(cx,cy,ang,ghost){
+  return '<g transform="translate('+cx+' '+cy+') rotate('+ang+')">'+
+    rect(-22,-22,44,44,ghost?"ghost":"furn",'rx="6"')+rect(-22,14,44,8,ghost?"ghost":"furn2",'rx="3"')+'</g>';
+}
+
+function draw(n,r){
+  var v=S.v, room=n.room, W=room[0], H=room[1];
+  if(!roomOn()){ W=Math.max(W, r.x+100); H=Math.max(H, r.y+(S.amb==="living"||S.amb==="galeria"?140:100)); room=[W,H]; }
+  var pad=Math.max(W,H)*0.12+20, fs=Math.max(W,H)/24;
+  var out=[], fur=[], ann=[];
+  var rx,ry; // esquina de la alfombra
+  var pat="#CDB08A"; // alfombra lisa marrón claro: solo importa la medida
+
+  if(S.amb==="living"){
+    var sx=(W-v.sofa)/2, sy=10, sd=90;
+    fur.push(rect(sx,sy,v.sofa,sd,"furn",'rx="10"'), rect(sx,sy,v.sofa,22,"furn2",'rx="8"'),
+      rect(sx,sy,18,sd,"furn2",'rx="8"'), rect(sx+v.sofa-18,sy,18,sd,"furn2",'rx="8"'));
+    var cushions=Math.max(2,Math.round((v.sofa-36)/70)), cw=(v.sofa-36)/cushions;
+    for(var i=1;i<cushions;i++) fur.push('<line class="seam" x1="'+(sx+18+cw*i)+'" y1="'+(sy+24)+'" x2="'+(sx+18+cw*i)+'" y2="'+(sy+sd-4)+'"/>');
+    var mw=Math.min(120,v.sofa*0.55), my=sy+sd+PASO;
+    fur.push(rect((W-mw)/2,my,mw,v.mesaR,"furn",'rx="6"'));
+    if(v.frente>0){ var fy=sy+sd+v.frente, fw=Math.min(180,W-40);
+      fur.push(rect((W-fw)/2,fy,fw,40,"furn2",'rx="3"'));
+      ann.push(txt(W/2,fy+26,"Mueble","lab",'text-anchor="middle"')); }
+    rx=(W-r.x)/2; ry=sy+sd-20;
+    ann.push(txt(W/2,sy+sd/2+fs*.35,"Sillón "+v.sofa,"lab",'text-anchor="middle"'));
+  }else if(S.amb==="comedor"){
+    var tx=(W-v.mesaL)/2, ty=(H-v.mesaA)/2;
+    var N=Math.max(2,Math.min(14,v.sillas|0)), heads=(N>=6&&v.mesaA>=80)?2:0, perSide=Math.ceil((N-heads)/2), lower=N-heads-perSide;
+    function sideChairs(cnt,y,ang,off){
+      for(var k=0;k<cnt;k++){ var cx=tx+v.mesaL*(k+.5)/cnt;
+        fur.push(chair(cx,y+off*35,ang,true)); fur.push(chair(cx,y,ang,false)); }
+    }
+    sideChairs(perSide,ty-10,180,-1);
+    sideChairs(lower,ty+v.mesaA+10,0,1);
+    if(heads){ fur.push(chair(tx-10,ty+v.mesaA/2,90,false), chair(tx+v.mesaL+10,ty+v.mesaA/2,-90,false)); }
+    fur.push(rect(tx,ty,v.mesaL,v.mesaA,"furn",'rx="4"'));
+    ann.push(txt(W/2,H/2+fs*.35,"Mesa "+med(v.mesaL,v.mesaA),"lab",'text-anchor="middle"'));
+    rx=(W-r.x)/2; ry=(H-r.y)/2;
+  }else if(S.amb==="redonda"){
+    var R=v.diam/2, N2=Math.max(2,Math.min(10,v.sillasR|0));
+    for(var j=0;j<N2;j++){ var a=360*j/N2, rad=(a-90)*Math.PI/180, d=R+12;
+      fur.push(chair(W/2+Math.cos(rad)*(d+35),H/2+Math.sin(rad)*(d+35),a,true));
+      fur.push(chair(W/2+Math.cos(rad)*d,H/2+Math.sin(rad)*d,a,false)); }
+    fur.push('<circle cx="'+W/2+'" cy="'+H/2+'" r="'+R+'" class="furn"/>');
+    ann.push(txt(W/2,H/2+fs*.35,"Mesa Ø"+v.diam,"lab",'text-anchor="middle"'));
+    rx=(W-r.x)/2; ry=(H-r.y)/2;
+  }else if(S.amb==="dormitorio"){
+    var bw=n.bw, bl=n.bl, bx=(W-bw)/2, by=8;
+    fur.push(rect(bx-6,by-6,bw+12,8,"furn2",'rx="2"'));
+    fur.push(rect(bx,by,bw,bl,"furn",'rx="6"'));
+    var pw=bw>=140?(bw-30)/2:bw-20;
+    if(bw>=140){ fur.push(rect(bx+10,by+10,pw,40,"furn2",'rx="10"'), rect(bx+20+pw,by+10,pw,40,"furn2",'rx="10"')); }
+    else fur.push(rect(bx+10,by+10,pw,40,"furn2",'rx="10"'));
+    fur.push('<path class="seam" d="M'+(bx+2)+' '+(by+bl*0.42)+' Q '+(bx+bw/2)+' '+(by+bl*0.38)+' '+(bx+bw-2)+' '+(by+bl*0.42)+'"/>');
+    if(bx-55>0){ fur.push(rect(bx-50,by,45,40,"furn",'rx="4"'), rect(bx+bw+5,by,45,40,"furn",'rx="4"')); }
+    rx=(W-r.x)/2; ry=by+Math.round(bl/3);
+    ann.push(txt(W/2,by+bl*0.62,"Cama "+med(bw,bl),"lab",'text-anchor="middle"'));
+  }else if(S.amb==="pasillo"){
+    rx=(W-r.x)/2; ry=(H-r.y)/2;
+  }else if(S.amb==="antebano"){
+    fur.push(rect(40,0,v.mueble,50,"furn2",'rx="3"'));
+    var nb=v.mueble>=120?2:1;
+    for(var b2=0;b2<nb;b2++){ var bxc=40+v.mueble*(b2+.5)/nb; fur.push('<ellipse cx="'+bxc+'" cy="27" rx="'+Math.min(22,v.mueble/(nb*3))+'" ry="12" class="furn"/>'); }
+    ann.push(txt(40+v.mueble/2,50+fs*1.1,"Mueble "+v.mueble,"lab",'text-anchor="middle"'));
+    rx=40+(v.mueble-r.x)/2; ry=62; rx=Math.max(0,Math.min(W-r.x,rx));
+  }else if(S.amb==="entrada"){
+    var dx=(W-v.puerta)/2;
+    fur.push(rect(0,-14,dx,14,"furn2",""), rect(dx+v.puerta,-14,W-dx-v.puerta,14,"furn2",""));
+    ann.push(dimH(0,W,H+fs*1.3,"Ingreso "+v.entA,fs*.8).replace('class="dim"','class="dim" opacity=".55"'));
+    fur.push(rect(dx+v.puerta-5,0,5,v.puerta,"furn",""));
+    fur.push('<path class="ghost" d="M'+dx+' 0 A '+v.puerta+' '+v.puerta+' 0 0 0 '+(dx+v.puerta)+' '+v.puerta+'"/>');
+    ann.push(txt(W/2,-fs*.5-14,"Puerta "+v.puerta,"lab",'text-anchor="middle"'));
+    rx=(W-r.x)/2; ry=n.gap;
+  }else if(S.amb==="galeria"){
+    var gsx=(W-v.galSofa)/2, gsy=Math.max(20,(H-n.y)/2)+20, gsd=90;
+    fur.push(rect(gsx,gsy,v.galSofa,gsd,"furn",'rx="10"'), rect(gsx,gsy,v.galSofa,22,"furn2",'rx="8"'));
+    var gmw=Math.min(120,v.galSofa*0.55), gmy=gsy+gsd+PASO;
+    fur.push(rect((W-gmw)/2,gmy,gmw,v.galMesa,"furn",'rx="6"'));
+    var ga=v.galArm|0, ay=gmy+v.galMesa/2-37;
+    if(ga>=1) fur.push(rect((W-gmw)/2-35-75,ay,75,75,"furn",'rx="8"'), rect((W-gmw)/2-35-75,ay,18,75,"furn2",'rx="6"'));
+    if(ga>=2) fur.push(rect((W+gmw)/2+35,ay,75,75,"furn",'rx="8"'), rect((W+gmw)/2+35+57,ay,18,75,"furn2",'rx="6"'));
+    ann.push(txt(W/2,gsy+gsd/2+fs*.35,"Sillón "+v.galSofa,"lab",'text-anchor="middle"'));
+    rx=(W-r.x)/2; ry=gsy-20;
+  }else{ // cocina
+    fur.push(rect(0,0,W,60,"furn",""), rect(30,0,v.mesada,60,"furn2",""));
+    var bachaX=30+v.mesada*0.5-30;
+    fur.push(rect(bachaX,10,60,40,"furn",'rx="6"'));
+    ann.push(txt(30+v.mesada/2,60+fs*1.1,"Mesada "+v.mesada,"lab",'text-anchor="middle"'));
+    rx=30+(v.mesada-r.x)/2; if(r.x<v.mesada*0.8) rx=bachaX+30-r.x/2; ry=65;
+    rx=Math.max(0,Math.min(W-r.x,rx));
+  }
+
+  // alfombra
+  var rug;
+  if(r.round) rug='<circle cx="'+(rx+r.x/2)+'" cy="'+(ry+r.y/2)+'" r="'+r.x/2+'" fill="'+pat+'" class="rug"/>';
+  else rug='<rect x="'+rx+'" y="'+ry+'" width="'+r.x+'" height="'+r.y+'" fill="'+pat+'" class="rug" rx="2"/>';
+
+  // cotas de la alfombra
+  var dims=dimH(rx,rx+r.x,Math.min(ry,0)-fs*.9-(S.amb==="cocina"?0:0),r.x+" cm",fs);
+  if(["living","dormitorio","cocina","antebano","entrada","galeria"].indexOf(S.amb)>=0) dims=dimH(rx,rx+r.x,Math.max(ry+r.y,H)+fs*(S.amb==="entrada"?3:1.4),r.x+" cm",fs);
+  else dims=dimH(rx,rx+r.x,Math.min(ry,0)-fs*.9,r.x+" cm",fs);
+  if(!r.round) dims+=dimV(ry,ry+r.y,Math.min(rx,0)-fs*.9,r.y+" cm",fs);
+
+  // ambiente
+  var roomEl=rect(0,0,W,H,"room","");
+  var roomLab="";
+  if(S.amb==="pasillo") roomLab=txt(W,-fs*.9+(0),"","");
+  var roomTxt=txt(W-fs*.3,H-fs*.4,(S.amb==="pasillo"?"Pasillo ":(roomOn()?"Ambiente ":""))+((S.amb==="antebano"||S.amb==="entrada"||!roomOn())?"":med(W,H)),"roomt",'text-anchor="end"');
+
+  var vb=[-pad-fs*.6,-pad,W+pad*2+fs*.6,H+pad*2];
+  var css='<style>.room{fill:#fff;stroke:#3F3D38;stroke-width:3;vector-effect:non-scaling-stroke}'+
+    '.rug{fill-opacity:1;stroke:#A88B63;stroke-width:1.5;vector-effect:non-scaling-stroke}.rugin{stroke:#fff;stroke-opacity:.55;stroke-width:1;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}'+
+    '.furn{fill:#fff;fill-opacity:.9;stroke:#3F3D38;stroke-width:1.5;vector-effect:non-scaling-stroke}'+
+    '.furn2{fill:#E9E6DC;stroke:#3F3D38;stroke-width:1.2;vector-effect:non-scaling-stroke}'+
+    '.ghost{fill:none;stroke:#3F3D38;stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}'+
+    '.seam{fill:none;stroke:#3F3D38;stroke-width:1;opacity:.5;vector-effect:non-scaling-stroke}'+
+    '.dim line{stroke:#3F3D38;stroke-width:1.3;vector-effect:non-scaling-stroke}'+
+    'text{font-family:"Instrument Sans",system-ui,sans-serif}'+
+    '.dimt{font-size:'+fs+'px;font-weight:700;fill:#3F3D38}.lab{font-size:'+(fs*.78)+'px;font-weight:600;fill:#3F3D38}'+
+    '.roomt{font-size:'+(fs*.7)+'px;fill:#3F3D38;opacity:.6}</style>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb.join(" ")+'" preserveAspectRatio="xMidYMid meet">'+css+patterns()+
+    roomEl+rug+fur.join("")+ann.join("")+dims+roomTxt+'</svg>';
+}
+
+/* ---------- UI: campos ---------- */
+function isOpt(key){ if(key==="frente") return true; for(var a in ROOMK) if(ROOMK[a].indexOf(key)>=0) return true; return false; }
+function fieldVal(key){ if(key==="frente") return S.v.frente>0?S.v.frente:""; if(isOpt(key)) return S.rs[key]?S.v[key]:""; return S.v[key]; }
+function numField(key,label,unit,min,max,step,full){
+  return '<div class="fs-field'+(full?" full":"")+'"><label for="f-'+key+'">'+label+'</label><div class="fs-num">'+
+    '<button type="button" data-k="'+key+'" data-d="-'+step+'" aria-label="Restar">−</button>'+
+    '<input id="f-'+key+'" type="number" inputmode="numeric" data-k="'+key+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+fieldVal(key)+'"'+(isOpt(key)?' placeholder="Opcional"':'')+'>'+
+    '<span>'+unit+'</span><button type="button" data-k="'+key+'" data-d="'+step+'" aria-label="Sumar">+</button></div></div>';
+}
+function roomFields(kx,ky){
+  return '<details class="fs-room"><summary>Sumar la medida del ambiente (opcional)</summary><div class="fs-fields">'+
+    numField(kx,"Ancho del ambiente","cm",150,1200,10)+numField(ky,"Largo del ambiente","cm",150,1200,10)+
+    '</div><p class="fs-hint">Así chequeamos que queden por lo menos de 20 a 40 cm de piso entre la alfombra y la pared.</p></details>';
+}
+function renderFields(){
+  var h="";
+  if(S.amb==="living"){
+    h='<div class="fs-fields">'+numField("sofa","Ancho sillón","cm",100,450,10)+numField("mesaR","Ancho mesa ratona: lado corto","cm",30,120,5)+'</div>'+
+      '<details class="fs-room"'+(S.v.frente>0?" open":"")+'><summary>Sumar el espacio delante del sillón (opcional)</summary><div class="fs-fields">'+
+      numField("frente","Del sillón al mueble de enfrente","cm",0,800,10,true)+'</div><p class="fs-hint">Medí desde el frente del sillón hasta lo que tengas enfrentado (mueble de TV, consola, biblioteca, etc.).</p></details>'+
+      roomFields("livX","livY");
+  }else if(S.amb==="comedor"){
+    h='<div class="fs-fields">'+numField("mesaL","Largo de la mesa","cm",60,400,10)+numField("mesaA","Ancho de la mesa","cm",50,160,5)+
+      numField("sillas","Cantidad de sillas","",2,14,1,true)+'</div>'+
+      roomFields("comX","comY");
+  }else if(S.amb==="redonda"){
+    h='<div class="fs-fields">'+numField("diam","Diámetro de la mesa","cm",60,220,10)+numField("sillasR","Cantidad de sillas","",2,10,1)+'</div>'+
+      roomFields("redX","redY");
+  }else if(S.amb==="dormitorio"){
+    var o=Object.keys(CAMAS).map(function(k){return '<option'+(k===S.v.cama?" selected":"")+'>'+k+'</option>';}).join("");
+    h='<div class="fs-fields"><div class="fs-field full"><label for="f-cama">Tamaño de la cama</label><select class="fs-sel" id="f-cama">'+o+'</select></div></div>'+
+      roomFields("dorX","dorY");
+  }else if(S.amb==="pasillo"){
+    h='<div class="fs-fields">'+numField("pasL","Largo del pasillo","cm",100,1200,10)+numField("pasA","Ancho del pasillo","cm",60,250,5)+'</div>'+
+      '';
+  }else if(S.amb==="antebano"){
+    h='<div class="fs-fields">'+numField("mueble","Largo del mueble del baño","cm",40,300,10,true)+'</div>'+
+      '';
+  }else if(S.amb==="entrada"){
+    h='<div class="fs-fields">'+numField("puerta","Ancho de la puerta","cm",60,250,5)+numField("entA","Ancho del ingreso","cm",80,800,10)+numField("entL","Largo a cubrir (hacia adentro)","cm",50,600,10,true)+
+      '<div class="fs-field full"><label for="f-entPasa">¿La puerta pasa por encima de la alfombra?</label><select class="fs-sel" id="f-entPasa">'+
+      '<option value="no"'+(S.v.entPasa==="no"?" selected":"")+'>No: la pongo después del recorrido de la puerta</option>'+
+      '<option value="si"'+(S.v.entPasa==="si"?" selected":"")+'>Sí: la puerta pasa por encima</option></select></div></div>'+
+      '<p class="fs-hint">Ancho del ingreso: de pared a pared, paralelo a la puerta.</p>';
+  }else if(S.amb==="galeria"){
+    h='<div class="fs-fields">'+numField("galSofa","Ancho sillón","cm",100,400,10)+numField("galMesa","Mesa: lado corto","cm",30,120,5)+
+      numField("galArm","Sillones individuales","",0,2,1,true)+'</div>'+
+      roomFields("galX","galY");
+  }else{
+    h='<div class="fs-fields">'+numField("mesada","Largo de la mesada","cm",80,600,10,true)+'</div>'+
+      '<p class="fs-hint">Puede ir a lo largo de toda la mesada (dejando ~10 cm en cada punta) o solo frente a la bacha.</p>';
+  }
+  $("fields").innerHTML=h;
+}
+
+function renderAmb(){
+  $("amb").innerHTML=AMB.map(function(a){
+    return '<button type="button" data-a="'+a.id+'" aria-pressed="'+(a.id===S.amb)+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+a.ico+'</svg>'+a.name+'</button>';
+  }).join("");
+}
+function lineAvailable(id){
+  var L=LINES[id];
+  if(ALLOW[S.amb]) return ALLOW[S.amb].indexOf(id)>=0;
+  if(isPas()) return L.pas.length>0;
+  if(isRound()) return !!L.redonda;
+  return true;
+}
+function renderLines(){
+  $("lines").innerHTML=Object.keys(LINES).map(function(id){
+    var L=LINES[id], ok=lineAvailable(id);
+    return '<button type="button" data-l="'+id+'" aria-pressed="'+(id===S.line)+'"'+(ok?"":" disabled")+'><span class="sw" style="background:'+L.sw+'"></span><span><b>'+L.name+'</b><small>'+(ok?L.sub:"No se hace para este ambiente")+'</small></span></button>';
+  }).join("");
+  $("tip").innerHTML=TIPS[S.amb];
+}
+function sizeLvl(n,rec,sel){
+  var os=S.sel, orot=S.rot; S.sel=sel; S.rot=false;
+  var lv=0; try{ lv=evaluate(n,chosen(n,rec)).lvl; }catch(e){}
+  S.sel=os; S.rot=orot; return lv;
+}
+function renderSizes(rec,n){
+  var L=LINES[S.line], sz=list(), h="";
+  var recLvl = n ? sizeLvl(n,rec,"rec") : 2;
+  sz.forEach(function(s,i){
+    var isRec = rec.std && ((s[0]===rec.w&&s[1]===rec.l)||(s[1]===rec.w&&s[0]===rec.l));
+    var on = (S.sel===i) || (S.sel==="rec" && isRec);
+    var cls = isRec ? ("rec"+(recLvl<2?" r1":"")) : ((n && recLvl===2 && sizeLvl(n,rec,i)===1) ? "ok1" : "");
+    h+='<button type="button" data-s="'+i+'" class="'+cls+'" aria-pressed="'+on+'">'+med(s[0],s[1])+'</button>';
+  });
+  if(L.medida){
+    var cOn = S.sel==="custom" || (S.sel==="rec" && !rec.std);
+    h+='<button type="button" data-s="custom" class="'+(!rec.std?("rec"+(recLvl<2?" r1":"")):"")+'" aria-pressed="'+cOn+'">'+(isRound()?"Redonda a medida":"A medida")+'</button>';
+  }
+  $("sizes").innerHTML=h;
+  var c=$("custom");
+  var showC = S.sel==="custom";
+  c.className="fs-fields fs-custom"+(showC?" on":"");
+  if(showC){
+    var cu=S.custom||{w:rec.w,l:rec.l};
+    if(isRound()) c.innerHTML=cNum("cw","Diámetro",cu.w,true);
+    else c.innerHTML=cNum("cw",isPas()?"Ancho":"Ancho",cu.w)+cNum("cl",isPas()?"Largo":"Largo",cu.l);
+  }else c.innerHTML="";
+  $("btnRot").style.display = (isRound()) ? "none" : "";
+}
+function cNum(k,label,val,full){
+  return '<div class="fs-field'+(full?" full":"")+'"><label for="'+k+'">'+label+'</label><div class="fs-num"><input id="'+k+'" type="number" inputmode="numeric" min="40" max="1000" step="10" value="'+val+'"><span>cm</span></div></div>';
+}
+
+/* ---------- Render principal ---------- */
+function update(){
+  var n=need(), rec=recommend(n), r=chosen(n,rec), L=LINES[S.line];
+  if(rec.round && S.sel==="custom" && S.custom) { r.x=r.y=S.custom.w; r.round=true; }
+  renderSizes(rec,n);
+  $("svgbox").innerHTML=draw(n,r);
+  var ev=evaluate(n,r);
+  var badge = ev.lvl===2?'<span class="fs-badge ok">Ideal</span>':ev.lvl===1?'<span class="fs-badge mid">Va bien</span>':'<span class="fs-badge bad">'+(ev.lbl0||"No conviene")+'</span>';
+  var extra="";
+  if((ev.lvl===1||ev.lbl0) && S.sel!=="rec" && rec.std){ var rl=sizeLvl(n,rec,"rec"); if(rl===2) extra+='<li>'+(ev.lvl===1?'Va bien, pero la':'La')+' <b>ideal</b> para tu espacio es la <b>'+(isPas()?med(rec.w,rec.l):med(Math.min(rec.w,rec.l),Math.max(rec.w,rec.l)))+'</b>.</li>'; }
+  $("btnRot").setAttribute("aria-pressed", S.rot?"true":"false");
+  if(S.sel==="rec" && rec.alt && L.medida) extra='<li>Con las medidas estándar queda corta: te conviene <b>a medida '+med(rec.alt.w,rec.alt.l)+'</b>.</li>';
+  if(S.sel==="rec" && !rec.std && !L.medida) extra='<li>Esta línea viene solo en medidas estándar.</li>';
+  if(!L.medida && !rec.std && S.sel==="rec") extra+='<li>Ninguna medida estándar de esta línea alcanza: probá con yute y sisal o lana reciclada, que se hacen a medida.</li>';
+  if(S.line==="lana" && !isPas() && Math.min(r.x,r.y)>260 && !r.std) extra+='<li>En lana reciclada un lado puede tener hasta 260 cm (ancho del telar). Para más, <b>yute o sisal</b>.</li>';
+  $("status").innerHTML=badge+'<div class="fs-msg"><ul>'+ev.notes.map(function(t){return "<li>"+t+"</li>";}).join("")+extra+'</ul></div>';
+
+  // resumen y precio
+  var mtxt = r.round ? ("Redonda Ø"+r.x) : (isPas()?med(r.w,r.l):med(Math.min(r.x,r.y),Math.max(r.x,r.y)));
+  if(!isPas() && r.std){ var s0=null; list().forEach(function(s){ if((s[0]===r.x&&s[1]===r.y)||(s[0]===r.y&&s[1]===r.x)) s0=s; }); if(s0) mtxt=med(s0[0],s0[1]); }
+  $("rMed").textContent=mtxt+(r.std?"":" a medida");
+  $("rLine").textContent=L.name;
+  if(r.std && r.p){
+    $("rPrice").innerHTML='<div class="p">'+(L.desde?"desde ":"")+fmt(r.p)+'</div>';
+    $("rPay").className="fs-pay"; $("rPay").innerHTML='<span><b>'+fmt(r.p*0.8)+'</b> con transferencia</span><span>6 cuotas sin interés de <b>'+fmt(r.p/6)+'</b></span>';
+  }else{
+    $("rPrice").innerHTML='<div class="p" style="font-size:18px">Precio a confirmar</div>';
+    $("rPay").className="fs-pay nada"; $("rPay").innerHTML='<span>Te lo pasamos por WhatsApp</span>';
+  }
+  var url = BASE + (r.std ? L.url : L.urlMed);
+  $("btnVer").href=url;
+  $("btnVer").textContent = r.std ? "Elegir esta medida" : "Ver alfombras a medida";
+  S._opt=null;
+  if(window.FSIM){
+    if(r.std){ var so=null; list().forEach(function(s){ if((s[0]===r.x&&s[1]===r.y)||(s[0]===r.y&&s[1]===r.x)||(s[0]===r.w&&s[1]===r.l)) so=s; }); S._opt=so?so[3]:null; }
+    if(S._opt){ $("btnVer").href="#"; $("btnVer").removeAttribute("target"); $("btnVer").textContent="Elegir esta medida"; }
+    else { $("btnVer").href=WA; $("btnVer").target="_blank"; $("btnVer").textContent="Pedirla a medida por WhatsApp"; }
+  }
+  S._sum = "Hola! Usé el simulador de medidas: "+AMB.filter(function(a){return a.id===S.amb;})[0].name+", alfombra "+L.name+" "+mtxt+(r.std?"":" a medida")+". ¿Me ayudan?";
+}
+
+function fullRender(){ renderAmb(); renderFields(); renderLines(); update(); }
+
+/* ---------- Eventos ---------- */
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  if(b.dataset.a){ S.amb=b.dataset.a; S.sel="rec"; S.rot=false; S.custom=null;
+    S.line = lineAvailable(S.line)&&S._userLine ? S.line : DEF_LINE[S.amb];
+    if(!lineAvailable(S.line)) S.line=DEF_LINE[S.amb];
+    fullRender(); return; }
+  if(b.dataset.l){ S.line=b.dataset.l; S._userLine=true; S.sel="rec"; S.rot=false; S.custom=null; renderLines(); update(); return; }
+  if(b.dataset.s!==undefined){ S.sel = b.dataset.s==="custom" ? "custom" : +b.dataset.s; S.rot=false; update(); return; }
+  if(b.dataset.d){ var k=b.dataset.k, inp=$("f-"+k), val=(inp.value===""&&isOpt(k)&&k!=="frente") ? +S.v[k] : (+S.v[k]||0)+(+b.dataset.d);
+    val=Math.max(+inp.min,Math.min(+inp.max,val)); S.v[k]=val; markRoom(k,true); inp.value=val; S.custom=null; update(); return; }
+  if(b.id==="btnRot"){ S.rot=!S.rot; update(); return; }
+  if(b.id==="btnCopy"){
+    var done=function(){ b.textContent="¡Copiado! Pegalo en el chat de WhatsApp"; setTimeout(function(){b.textContent="Copiar mi medida para mandarla por WhatsApp";},2500); };
+    try{ navigator.clipboard.writeText(S._sum).then(done,function(){ prompt("Copiá este texto:",S._sum); }); }catch(err){ prompt("Copiá este texto:",S._sum); }
+  }
+});
+document.addEventListener("input",function(e){
+  var t=e.target;
+  if(t.dataset && t.dataset.k==="frente" && t.value===""){ S.v.frente=0; S.custom=null; updateKeep(); return; }
+  if(t.dataset && t.dataset.k){ var val=parseInt(t.value,10);
+    if(ROOMK[S.amb] && ROOMK[S.amb].indexOf(t.dataset.k)>=0){ var okr=!isNaN(val) && val>=+t.min && val<=+t.max; markRoom(t.dataset.k,okr); if(!okr){ S.custom=null; updateKeep(); return; } }
+    if(!isNaN(val) && val>=+t.min && val<=+t.max){ S.v[t.dataset.k]=val; S.custom=null; updateKeep(); } return; }
+  if(t.id==="cw"||t.id==="cl"){
+    var w=parseInt(($("cw")||{}).value,10), l=parseInt(($("cl")||{value:w}).value,10);
+    if(w>=40&&w<=1000&&l>=40&&l<=1000){ S.custom={w:w,l:isRound()?w:l}; updateKeep(); }
+  }
+});
+document.addEventListener("focusout",function(e){
+  var t=e.target; if(!t.dataset||!t.dataset.k||t.tagName!=="INPUT") return;
+  var k=t.dataset.k, val=parseInt(t.value,10), ok=!isNaN(val)&&val>=+t.min&&val<=+t.max;
+  if(!ok){ t.value=fieldVal(k); }
+});
+document.addEventListener("change",function(e){
+  if(e.target.id==="f-cama"){ S.v.cama=e.target.value; S.custom=null; update(); }
+  if(e.target.id==="f-entPasa"){ S.v.entPasa=e.target.value; S.custom=null; update(); }
+});
+/* re-render sin perder el foco del input que se está tipeando */
+function updateKeep(){
+  var a=document.activeElement, id=a&&a.id, pos=null;
+  update();
+  if(id && $(id)){ $(id).focus(); }
+}
+
+/* precarga de medida por URL */
+if(S.preset){
+  var idx=-1;
+  list().forEach(function(s,i){ if((s[0]===S.preset[0]&&s[1]===S.preset[1])||(s[1]===S.preset[0]&&s[0]===S.preset[1])) idx=i; });
+  if(idx>=0) S.sel=idx; else if(LINES[S.line].medida){ S.sel="custom"; S.custom={w:S.preset[0],l:S.preset[1]}; }
+}
+if(window.FSIM){
+  AMB=AMB.filter(function(a){ var o=S.amb; S.amb=a.id; var ok=!isRound() && lineAvailable(S.line) && list().length>0; S.amb=o; return ok; });
+  if(!AMB.some(function(a){return a.id===S.amb;})) S.amb=AMB[0].id;
+  var tp=$("tip"); if(tp) tp.style.display="none";
+  var sb=document.querySelector(".fs-sub"); if(sb) sb.style.display="none";
+  if(!AMB.some(function(a){return a.id==="pasillo";})) AMB.forEach(function(a){ if(a.id==="entrada") a.name="Entrada / pasillo"; });
+  /* alto del iframe */
+  var sendH=function(){ try{ parent.postMessage({fsim:"h",h:document.documentElement.scrollHeight},"*"); }catch(e){} };
+  if(window.ResizeObserver) new ResizeObserver(sendH).observe(document.body); setInterval(sendH,1500);
+  /* Elegir esta medida -> marca la variante en la ficha */
+  $("btnVer").addEventListener("click",function(e){
+    if(S._opt){ e.preventDefault(); parent.postMessage({fsim:"elegir",opt:S._opt},"*"); }
+  });
+}
+fullRender();
+if(window.FSIM) setTimeout(function(){ try{ parent.postMessage({fsim:"h",h:document.documentElement.scrollHeight},"*"); }catch(e){} },50);
+})();
+</script>
+</body>
+</html>
