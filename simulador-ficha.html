@@ -855,7 +855,7 @@ if(window.FSIM){
   var sb=document.querySelector(".fs-sub"); if(sb) sb.style.display="none";
   if(!AMB.some(function(a){return a.id==="pasillo";})) AMB.forEach(function(a){ if(a.id==="entrada") a.name="Entrada / pasillo"; });
   /* alto del iframe */
-  var sendH=function(){ try{ parent.postMessage({fsim:"h",h:document.documentElement.scrollHeight},"*"); }catch(e){} };
+  var sendH=function(){ try{ parent.postMessage({fsim:"h",h:(function(){var m=0,c=document.body.children;for(var i=0;i<c.length;i++){var r=c[i].getBoundingClientRect();if(r.height>0)m=Math.max(m,r.bottom+(parseFloat(getComputedStyle(c[i]).marginBottom)||0));}return Math.ceil(m+window.scrollY);})()},"*"); }catch(e){} };
   if(window.ResizeObserver) new ResizeObserver(sendH).observe(document.body); setInterval(sendH,1500);
   /* Elegir esta medida -> marca la variante en la ficha */
   $("btnVer").addEventListener("click",function(e){
@@ -863,7 +863,7 @@ if(window.FSIM){
   });
 }
 fullRender();
-if(window.FSIM) setTimeout(function(){ try{ parent.postMessage({fsim:"h",h:document.documentElement.scrollHeight},"*"); }catch(e){} },50);
+if(window.FSIM) setTimeout(function(){ try{ parent.postMessage({fsim:"h",h:(function(){var m=0,c=document.body.children;for(var i=0;i<c.length;i++){var r=c[i].getBoundingClientRect();if(r.height>0)m=Math.max(m,r.bottom+(parseFloat(getComputedStyle(c[i]).marginBottom)||0));}return Math.ceil(m+window.scrollY);})()},"*"); }catch(e){} },50);
 })();
 </script>
 </body>
