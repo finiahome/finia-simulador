@@ -207,7 +207,7 @@
 try{
 
 
-var VER="00df34d2c35dd2563a87f53993fda70a87a5ba54", SHA="f62f9HNvtU2t4CNu6TncqqX92kKAlr2s5RS4m9tcOgg=";
+var VER="d1b5d8918cf4fa4fb5cdaef3c9932ccb62ae26a0", SHA="KCHsPo5e3sRGLqOE6jpNJgIhXU0fFzimfzgT3UK/oTg=";
 var URLS=["https://cdn.jsdelivr.net/gh/finiahome/finia-simulador@"+VER+"/probador.html","https://raw.githubusercontent.com/finiahome/finia-simulador/"+VER+"/probador.html"];
 var WA="https://wa.me/message/4SBI3YFJH2UGM1", OL="#69693F", CA="#3F3D38";
 function norm(t){return String(t||"").toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
