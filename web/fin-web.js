@@ -202,31 +202,34 @@
   var n=0,t=setInterval(function(){if(go()||++n>60)clearInterval(t)},500);
 })();
 /* PROBADOR DE MEDIDAS v3 */
+
 (function(){
 try{
-var VER="6ac3df4bd90bc1834a34bd53c289f70d3744ba1c", SHA="vh46LPw9R7NVjq+fo2KUr9i1Ecp8ExVBu8d5x9AmJWA=";
+
+
+var VER="00df34d2c35dd2563a87f53993fda70a87a5ba54", SHA="f62f9HNvtU2t4CNu6TncqqX92kKAlr2s5RS4m9tcOgg=";
 var URLS=["https://cdn.jsdelivr.net/gh/finiahome/finia-simulador@"+VER+"/probador.html","https://raw.githubusercontent.com/finiahome/finia-simulador/"+VER+"/probador.html"];
 var WA="https://wa.me/message/4SBI3YFJH2UGM1", OL="#69693F", CA="#3F3D38";
 function norm(t){return String(t||"").toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
 function pname(){ return ((document.querySelector("h1")||{}).textContent||"").trim(); }
 function cfgProducto(){
-var name=norm(pname()); if(!name) return null;
-if(/REDONDA|MANTA/.test(name)) return null;
-var desc=norm(((document.querySelector(".user-content")||{}).textContent||"").slice(0,600));
-var crumbs=norm(((document.querySelector(".breadcrumbs, .breadcrumb")||{}).textContent||""));
-var linea = (/PREVENTA/.test(desc)||/PREVENTA/.test(crumbs)) ? "sint" : /PERSA/.test(name) ? "persa" : /LINO|ALMENDRA|MACA|MALVA|MORA|YUTE|SISAL/.test(name) ? "yute" : /MENDOZA|SALTA|JUJUY|CHACO|FORMOSA|TUCUMAN|MISIONES|LANA/.test(name) ? "lana" : "yute";
-var sz=[], seen={};
-(window.LS&&LS.variants||[]).forEach(function(v){
-var m=String(v.option0||"").match(/(\d+)\s*[xX]\s*(\d+)/); if(!m||seen[v.option0]) return; seen[v.option0]=1;
-sz.push([+m[1],+m[2],+v.price_number||0,v.option0]);
-});
-if(!sz.length){ var m2=name.match(/(\d{2,3})\s*X\s*(\d{2,3})/); var v0=(window.LS&&LS.variants||[])[0];
-if(m2&&v0) sz.push([+m2[1],+m2[2],+v0.price_number||0,"unica"]); }
-if(!sz.length) return null;
-var pas=/PASILLO/.test(name) || sz.every(function(s){return Math.min(s[0],s[1])<=100;});
-var nom=pname().replace(/^ALFOMBRA\s+/i,"").replace(/\s+A PEDIDO$/i,"").toLowerCase().replace(/(^|\s)\S/g,function(c){return c.toUpperCase();}).replace(/ De /g," de ").replace(/ Y /g," y ");
-var hh=(location.pathname.split("/productos/")[1]||"").split("/")[0];
-return {h:hh, linea:linea, medida:/A PEDIDO/.test(name), nombre:"Alfombra "+nom, sizes:pas?[]:sz, pas:pas?sz:[], q:"ambiente="+(pas?"pasillo":"living")+"&linea="+linea};
+  var name=norm(pname()); if(!name) return null;
+  if(/REDONDA|MANTA/.test(name)) return null;
+  var desc=norm(((document.querySelector(".user-content")||{}).textContent||"").slice(0,600));
+  var crumbs=norm(((document.querySelector(".breadcrumbs, .breadcrumb")||{}).textContent||""));
+  var linea = (/PREVENTA/.test(desc)||/PREVENTA/.test(crumbs)) ? "sint" : /PERSA/.test(name) ? "persa" : /LINO|ALMENDRA|MACA|MALVA|MORA|YUTE|SISAL/.test(name) ? "yute" : /MENDOZA|SALTA|JUJUY|CHACO|FORMOSA|TUCUMAN|MISIONES|LANA/.test(name) ? "lana" : "yute";
+  var sz=[], seen={};
+  (window.LS&&LS.variants||[]).forEach(function(v){
+    var m=String(v.option0||"").match(/(\d+)\s*[xX]\s*(\d+)/); if(!m||seen[v.option0]) return; seen[v.option0]=1;
+    sz.push([+m[1],+m[2],+v.price_number||0,v.option0]);
+  });
+  if(!sz.length){ var m2=name.match(/(\d{2,3})\s*X\s*(\d{2,3})/); var v0=(window.LS&&LS.variants||[])[0];
+    if(m2&&v0) sz.push([+m2[1],+m2[2],+v0.price_number||0,"unica"]); }
+  if(!sz.length) return null;
+  var pas=/PASILLO/.test(name) || sz.every(function(s){return Math.min(s[0],s[1])<=100;});
+  var nom=pname().replace(/^ALFOMBRA\s+/i,"").replace(/\s+A PEDIDO$/i,"").toLowerCase().replace(/(^|\s)\S/g,function(c){return c.toUpperCase();}).replace(/ De /g," de ").replace(/ Y /g," y ");
+  var hh=(location.pathname.split("/productos/")[1]||"").split("/")[0];
+  return {h:hh, linea:linea, medida:/A PEDIDO/.test(name), nombre:"Alfombra "+nom, sizes:pas?[]:sz, pas:pas?sz:[], q:"ambiente="+(pas?"pasillo":"living")+"&linea="+linea};
 }
 var css=".fsim-card{border:1.5px solid "+OL+";border-radius:16px;background:#F5F2EB;padding:18px 20px;margin:26px 0 10px;font-family:'Instrument Sans',inherit;color:#4A4848}"+
 ".fsim-row{display:flex;align-items:center;gap:18px}.fsim-ill{flex:0 0 112px}.fsim-ill svg{width:112px;height:auto;display:block}"+
@@ -242,105 +245,107 @@ var css=".fsim-card{border:1.5px solid "+OL+";border-radius:16px;background:#F5F
 var ill='<svg viewBox="0 0 120 100" aria-hidden="true"><rect x="1" y="1" width="118" height="98" rx="8" fill="#fff" stroke="#DCDCC8"/><rect x="18" y="30" width="84" height="58" fill="#CDB08A" stroke="#A88B63" stroke-width="1.5"/><rect x="24" y="10" width="72" height="16" rx="4" fill="'+CA+'"/><rect x="44" y="48" width="32" height="20" rx="3" fill="#fff" stroke="'+CA+'" stroke-width="1.5"/></svg>';
 var C=null, frame=null, html=null;
 function placeAfter(){
-var g=[].filter.call(document.querySelectorAll("p.nube-text"),function(p){return /poner (mi|la) alfombra/i.test(p.textContent);})[0];
-if(g && !document.querySelector(".fsim-gsub")){ try{ var tg=document.createElement("div"); tg.className="fsim-gwrap"; tg.innerHTML='<span class="fsim-tag">Gu\u00eda</span>'; g.parentNode.insertBefore(tg,g); var sb=document.createElement("p"); sb.className="fsim-gsub"; sb.textContent="Mir\u00e1 c\u00f3mo va en cada ambiente."; g.parentNode.insertBefore(sb,g.nextSibling); }catch(e){} }
-if(g){ var blk=g; for(var i=0;i<7&&blk.parentElement;i++) blk=blk.parentElement; return blk; }
-return null;
+  var g=[].filter.call(document.querySelectorAll("p.nube-text"),function(p){return /poner (mi|la) alfombra/i.test(p.textContent);})[0];
+  if(g && !document.querySelector(".fsim-gsub")){ try{ var tg=document.createElement("div"); tg.className="fsim-gwrap"; tg.innerHTML='<span class="fsim-tag">Gu\u00eda</span>'; g.parentNode.insertBefore(tg,g); var sb=document.createElement("p"); sb.className="fsim-gsub"; sb.textContent="Mir\u00e1 c\u00f3mo va en cada ambiente."; g.parentNode.insertBefore(sb,g.nextSibling); }catch(e){} }
+  if(g){ var blk=g; for(var i=0;i<7&&blk.parentElement;i++) blk=blk.parentElement; return blk; }
+  return null;
 }
 function build(force){
-if(document.getElementById("fsim")) return true;
-if(!window.LS||!LS.variants) return false;
-C=C||cfgProducto(); if(!C) return "no";
-var blk=placeAfter();
-if(!blk && force){ var u=document.querySelector(".user-content"); blk=u; }
-if(!blk) return false;
-ensureCss();
-var card=document.createElement("div"); card.id="fsim"; card.className="fsim-card";
-card.innerHTML='<div class="fsim-row"><div class="fsim-ill">'+ill+'</div><div><span class="fsim-tag">Probador de medidas</span><h3>\u00bfCu\u00e1l va en mi espacio?</h3><p>Pon\u00e9 cu\u00e1nto miden tus muebles y mir\u00e1 cu\u00e1l te queda mejor.</p><button type="button" class="fsim-open">Probala en tu espacio \u25b8</button></div></div>';
-blk.parentNode.insertBefore(card, blk.nextSibling);
-card.querySelector(".fsim-open").addEventListener("click",function(){ openSim(card); });
-return true;
+  if(document.getElementById("fsim")) return true;
+  if(!window.LS||!LS.variants) return false;
+  C=C||cfgProducto(); if(!C) return "no";
+  var blk=placeAfter();
+  if(!blk && force){ var u=document.querySelector(".user-content"); blk=u; }
+  if(!blk) return false;
+  ensureCss();
+  var card=document.createElement("div"); card.id="fsim"; card.className="fsim-card";
+  card.innerHTML='<div class="fsim-row"><div class="fsim-ill">'+ill+'</div><div><span class="fsim-tag">Probador de medidas</span><h3>\u00bfCu\u00e1l va en mi espacio?</h3><p>Pon\u00e9 cu\u00e1nto miden tus muebles y mir\u00e1 cu\u00e1l te queda mejor.</p><button type="button" class="fsim-open">Probala en tu espacio \u25b8</button></div></div>';
+  blk.parentNode.insertBefore(card, blk.nextSibling);
+  card.querySelector(".fsim-open").addEventListener("click",function(){ openSim(card); });
+  return true;
 }
 function goCard(c){ var off=0; try{ var hs=document.querySelectorAll("header,.js-head-main,.head-main"); for(var i=0;i<hs.length;i++){ var st=getComputedStyle(hs[i]).position; if(st==="fixed"||st==="sticky"){ off=Math.max(off,hs[i].getBoundingClientRect().bottom); } } }catch(e){} if(!off) off=170; window.scrollTo({top:c.getBoundingClientRect().top+window.pageYOffset-off-12,behavior:"smooth"}); }
 var cssOn=false; function ensureCss(){ if(cssOn) return; cssOn=true; var st=document.createElement("style"); st.textContent=css; document.head.appendChild(st); }
 function topLink(){
-if(document.querySelector(".fsim-top")) return true;
-if(!window.LS||!LS.variants) return false;
-C=C||cfgProducto(); if(!C) return "no";
-ensureCss();
-var t=document.querySelector("p.fin-medir-top"); if(!t) return false;
-var p=document.createElement("p"); p.className="fsim-top";
-p.innerHTML='<a class="fsim-q" href="#fsim">\ud83d\udccf \u00bfQu\u00e9 medida va en mi espacio?<span class="fsim-use">Us\u00e1 el probador de medidas.</span></a>';
-try{ var ta=t.querySelector("a")||t, fs=getComputedStyle(ta).fontSize; if(fs) p.querySelector(".fsim-q").style.fontSize=fs; }catch(e){}
-t.parentNode.insertBefore(p, t.nextSibling);
-[].forEach.call(p.querySelectorAll("a"),function(a){ a.addEventListener("click",function(e){ var c=document.getElementById("fsim"); if(!c && build(true)===true) c=document.getElementById("fsim"); if(!c) return; e.preventDefault(); openSim(c); goCard(c); setTimeout(function(){ goCard(c); },900); }); });
-return true;
+  if(document.querySelector(".fsim-top")) return true;
+  if(!window.LS||!LS.variants) return false;
+  C=C||cfgProducto(); if(!C) return "no";
+  ensureCss();
+  var t=document.querySelector("p.fin-medir-top"); if(!t) return false;
+  var p=document.createElement("p"); p.className="fsim-top";
+  p.innerHTML='<a class="fsim-q" href="#fsim">\ud83d\udccf \u00bfQu\u00e9 medida va en mi espacio?<span class="fsim-use">Us\u00e1 el probador de medidas.</span></a>';
+  try{ var ta=t.querySelector("a")||t, fs=getComputedStyle(ta).fontSize; if(fs) p.querySelector(".fsim-q").style.fontSize=fs; }catch(e){}
+  t.parentNode.insertBefore(p, t.nextSibling);
+  [].forEach.call(p.querySelectorAll("a"),function(a){ a.addEventListener("click",function(e){ var c=document.getElementById("fsim"); if(!c && build(true)===true) c=document.getElementById("fsim"); if(!c) return; e.preventDefault(); openSim(c); goCard(c); setTimeout(function(){ goCard(c); },900); }); });
+  return true;
 }
 function sha256(t){ return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){ var s="",a=new Uint8Array(b); for(var i=0;i<a.length;i++) s+=String.fromCharCode(a[i]); return btoa(s); }); }
 function fetchOne(u){
-var ctl=window.AbortController?new AbortController():null, to=setTimeout(function(){ if(ctl) ctl.abort(); },7000);
-return fetch(u,{signal:ctl?ctl.signal:undefined}).then(function(r){ clearTimeout(to); if(!r.ok) throw 0; return r.text(); })
-.then(function(t){ return sha256(t).then(function(h){ if(h!==SHA) throw 0; return t; }); });
+  var ctl=window.AbortController?new AbortController():null, to=setTimeout(function(){ if(ctl) ctl.abort(); },7000);
+  return fetch(u,{signal:ctl?ctl.signal:undefined}).then(function(r){ clearTimeout(to); if(!r.ok) throw 0; return r.text(); })
+    .then(function(t){ return sha256(t).then(function(h){ if(h!==SHA) throw 0; return t; }); });
 }
 function load(i){ i=i||0; if(html) return Promise.resolve(html); if(i>=URLS.length) return Promise.reject(0);
-return fetchOne(URLS[i]).then(function(t){ html=t; return t; },function(){ return load(i+1); }); }
+  return fetchOne(URLS[i]).then(function(t){ html=t; return t; },function(){ return load(i+1); }); }
 function fail(card){
-var b=card.querySelector(".fsim-open"); if(b) b.style.display="none";
-var d=document.createElement("div"); d.innerHTML='<p style="margin:12px 0">Escribinos por WhatsApp y te ayudamos con la medida.</p><a class="fsim-wa" href="'+WA+'" target="_blank" rel="noopener">Asesoramiento por WhatsApp</a>';
-card.appendChild(d);
+  var b=card.querySelector(".fsim-open"); if(b) b.style.display="none";
+  var d=document.createElement("div"); d.innerHTML='<p style="margin:12px 0">Escribinos por WhatsApp y te ayudamos con la medida.</p><a class="fsim-wa" href="'+WA+'" target="_blank" rel="noopener">Asesoramiento por WhatsApp</a>';
+  card.appendChild(d);
 }
 function openSim(card){
-if(frame) return;
-var btn=card.querySelector(".fsim-open"); if(btn){ btn.disabled=true; btn.textContent="Cargando\u2026"; }
-load().then(function(t){
-if(frame) return;
-frame=document.createElement("iframe"); frame.className="fsim-frame"; frame.title="Simulador de medidas";
-frame.setAttribute("sandbox","allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals");
-frame.srcdoc=t.replace("<script>","<script>window.FSIM="+JSON.stringify(C).replace(/</g,"\\u003c")+";<\/script><script>");
-if(btn) btn.style.display="none";
-card.appendChild(frame);
-},function(){ if(btn) btn.disabled=false; fail(card); });
+  if(frame) return;
+  var btn=card.querySelector(".fsim-open"); if(btn){ btn.disabled=true; btn.textContent="Cargando\u2026"; }
+  load().then(function(t){
+    if(frame) return;
+    frame=document.createElement("iframe"); frame.className="fsim-frame"; frame.title="Simulador de medidas";
+    frame.setAttribute("sandbox","allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals");
+    frame.srcdoc=t.replace("<script>","<script>window.FSIM="+JSON.stringify(C).replace(/</g,"\\u003c")+";<\/script><script>");
+    if(btn) btn.style.display="none";
+    card.appendChild(frame);
+  },function(){ if(btn) btn.disabled=false; fail(card); });
 }
 window.addEventListener("message",function(e){
-if(!frame||e.source!==frame.contentWindow||!e.data||!e.data.fsim) return;
-if(e.data.fsim==="h"){ var h=+e.data.h; if(h>0&&h<20000) frame.style.height=(h+4)+"px"; }
-if(e.data.fsim==="elegir"&&typeof e.data.opt==="string"){
-var f=document.querySelector("form.js-product-form"), opt=e.data.opt.replace(/[^0-9xX]/g,"");
-if(e.data.opt!=="unica"&&opt){ var b=f&&f.querySelector('.js-insta-variant[data-option="'+opt+'"]');
-if(b) b.click(); else { var s=f&&f.querySelector("select.js-variation-option"); if(s){ s.value=opt; s.dispatchEvent(new Event("change",{bubbles:true})); } } }
-var tgt=document.querySelector("#price_display")||f; if(tgt) tgt.scrollIntoView({behavior:"smooth",block:"center"});
-}
+  if(!frame||e.source!==frame.contentWindow||!e.data||!e.data.fsim) return;
+  if(e.data.fsim==="h"){ var h=+e.data.h; if(h>0&&h<20000) frame.style.height=(h+4)+"px"; }
+  if(e.data.fsim==="elegir"&&typeof e.data.opt==="string"){
+    var f=document.querySelector("form.js-product-form"), opt=e.data.opt.replace(/[^0-9xX]/g,"");
+    if(e.data.opt!=="unica"&&opt){ var b=f&&f.querySelector('.js-insta-variant[data-option="'+opt+'"]');
+      if(b) b.click(); else { var s=f&&f.querySelector("select.js-variation-option"); if(s){ s.value=opt; s.dispatchEvent(new Event("change",{bubbles:true})); } } }
+    var tgt=document.querySelector("#price_display")||f; if(tgt) tgt.scrollIntoView({behavior:"smooth",block:"center"});
+  }
 });
-var GIF="https://cdn.jsdelivr.net/gh/finiahome/finia-simulador@e1a35d5af4a6194397e471ce32a8e715918cc46f/banner/";
+
+var GIF="https://cdn.jsdelivr.net/gh/finiahome/finia-simulador@00df34d2c35dd2563a87f53993fda70a87a5ba54/banner/";
 function homeBanner(){
-var sec=document.querySelector('section[data-store="home-banner-categories"]');
-if(!sec) return false; if(document.getElementById("fpv-ban")) return true;
-var st=document.createElement("style");
-st.textContent="#fpv-ban{display:block;max-width:1580px;margin:18px auto 6px;padding:0 15px}#fpv-ban img{display:block;width:100%;height:auto;border-radius:10px}";
-document.head.appendChild(st);
-var a=document.createElement("a"); a.id="fpv-ban"; a.href="/probador-virtual/"; a.setAttribute("aria-label","Probador de medidas: que medida de alfombra va en tu espacio");
-a.innerHTML='<picture><source media="(max-width:640px)" srcset="'+GIF+'celular.gif"><img src="'+GIF+'compu.gif" alt="Probador de medidas: \u00bfqu\u00e9 medida va en tu espacio?" width="1580" height="180" loading="lazy"></picture>';
-sec.parentNode.insertBefore(a,sec);
-return true;
+  var sec=document.querySelector('section[data-store="home-banner-categories"]');
+  if(!sec) return false; if(document.getElementById("fpv-ban")) return true;
+  var st=document.createElement("style");
+  st.textContent="#fpv-ban{display:block;max-width:1580px;margin:18px auto 6px;padding:0 15px}#fpv-ban img{display:block;width:100%;height:auto;border-radius:10px}";
+  document.head.appendChild(st);
+  var a=document.createElement("a"); a.id="fpv-ban"; a.href="/probador-virtual/"; a.setAttribute("aria-label","Probador de medidas: que medida de alfombra va en tu espacio");
+  a.innerHTML='<picture><source media="(max-width:640px)" srcset="'+GIF+'celular.gif"><img src="'+GIF+'compu.gif" alt="Probador de medidas: \u00bfqu\u00e9 medida va en tu espacio?" width="1580" height="180" loading="lazy"></picture>';
+  sec.parentNode.insertBefore(a,sec);
+  return true;
 }
 if(location.pathname==="/"||location.pathname===""){ var nb=0;(function lb(){ if(!homeBanner()&&++nb<80) setTimeout(lb,150); })(); return; }
 if(/^\/probador-virtual\/?$/.test(location.pathname)){
-var ng=0;(function lg(){
-var host=document.querySelector(".user-content")||document.querySelector("main .container, .page-content, main");
-if(!host){ if(++ng<80) setTimeout(lg,150); return; }
-if(document.getElementById("fpv-gen")) return;
-var box=document.createElement("div"); box.id="fpv-gen"; box.style.cssText="min-height:500px;margin:10px 0 30px";
-host.appendChild(box);
-load().then(function(t){
-frame=document.createElement("iframe"); frame.title="Probador de medidas"; frame.style.cssText="width:100%;border:0;display:block;min-height:900px;background:#fff";
-frame.setAttribute("sandbox","allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals");
-frame.srcdoc=t.replace("<script>","<script>window.FGQ="+JSON.stringify(location.search).replace(/</g,"\\u003c")+";<\/script><script>");
-box.appendChild(frame);
-},function(){ box.innerHTML='<p style="margin:12px 0">Escribinos por WhatsApp y te ayudamos con la medida.</p><a class="fsim-wa" href="'+WA+'" target="_blank" rel="noopener">Asesoramiento por WhatsApp</a>'; ensureCss(); });
-})();
-return;
+  var ng=0;(function lg(){
+    var host=document.querySelector(".user-content")||document.querySelector("main .container, .page-content, main");
+    if(!host){ if(++ng<80) setTimeout(lg,150); return; }
+    if(document.getElementById("fpv-gen")) return;
+    var box=document.createElement("div"); box.id="fpv-gen"; box.style.cssText="min-height:500px;margin:10px 0 30px";
+    host.appendChild(box);
+    load().then(function(t){
+      frame=document.createElement("iframe"); frame.title="Probador de medidas"; frame.style.cssText="width:100%;border:0;display:block;min-height:900px;background:#fff";
+      frame.setAttribute("sandbox","allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals");
+      frame.srcdoc=t.replace("<script>","<script>window.FGQ="+JSON.stringify(location.search).replace(/</g,"\\u003c")+";<\/script><script>");
+      box.appendChild(frame);
+    },function(){ box.innerHTML='<p style="margin:12px 0">Escribinos por WhatsApp y te ayudamos con la medida.</p><a class="fsim-wa" href="'+WA+'" target="_blank" rel="noopener">Asesoramiento por WhatsApp</a>'; ensureCss(); });
+  })();
+  return;
 }
 if(!/\/productos\//.test(location.pathname)) return;
 var n=0;(function loop(){ var b=topLink(); if(b==="no") return; var a=build(n>=40); if(a==="no") return; if((a!==true||b!==true)&&++n<150) setTimeout(loop,n<50?100:250); })();
 }catch(err){}
 })();
+
