@@ -136,6 +136,21 @@ body{color:#4A4848}
       <div class="fs-amb" id="amb"></div>
     </section>
 
+    <section class="fs-card" aria-labelledby="st2">
+      <p class="fs-step" id="st2"><i>2</i>Poné tus medidas</p>
+      <div id="fields"></div>
+    </section>
+
+    <section class="fs-card" aria-labelledby="st3">
+      <p class="fs-step" id="st3"><i>3</i>Elegí la alfombra</p>
+      <div class="fs-lines" id="lines"></div>
+      <div class="fs-tip" id="tip"></div>
+      <p class="fs-step" style="margin-top:16px">Medida</p>
+      <div class="fs-sizes" id="sizes"></div>
+      <div class="fs-fields fs-custom" id="custom"></div>
+      <button class="fs-rot fs-rot-big" id="btnRot" type="button" aria-pressed="false"><span class="ic">↻</span><span>Girar la alfombra<small>Probala en el otro sentido</small></span></button>
+    </section>
+
     <div class="fs-draw">
       <div class="fs-card">
         <div class="fs-svgbox" id="svgbox" role="img" aria-label="Dibujo a escala del ambiente con la alfombra"></div>
@@ -156,21 +171,6 @@ body{color:#4A4848}
         </div>
       </div>
     </div>
-
-    <section class="fs-card" aria-labelledby="st2">
-      <p class="fs-step" id="st2"><i>2</i>Poné tus medidas</p>
-      <div id="fields"></div>
-    </section>
-
-    <section class="fs-card" aria-labelledby="st3">
-      <p class="fs-step" id="st3"><i>3</i>Elegí la alfombra</p>
-      <div class="fs-lines" id="lines"></div>
-      <div class="fs-tip" id="tip"></div>
-      <p class="fs-step" style="margin-top:16px">Medida</p>
-      <div class="fs-sizes" id="sizes"></div>
-      <div class="fs-fields fs-custom" id="custom"></div>
-      <button class="fs-rot fs-rot-big" id="btnRot" type="button" aria-pressed="false"><span class="ic">↻</span><span>Girar la alfombra<small>Probala en el otro sentido</small></span></button>
-    </section>
   </div>
 </div>
 
@@ -182,20 +182,22 @@ var WA = "https://wa.me/message/4SBI3YFJH2UGM1";
 
 /* ---------- Datos (finia-web §3 + preventa en la web, 28-nov-2026) ---------- */
 var FOTOS={"001-almendra-de-sisal":["alfombra-almendra-sisal-color-yute-a-pedido-rhn41"],"002-almendra-de-sisal-con-encadenado-de-yute":["alfombra-almendra-sisal-y-yute-a-pedido"],"003-almendra-de-yute-con-encadenado-de-sisal":["alfombra-almendra-yute-y-sisal-a-pedido"],"004-almendra-de-yute-con-encadenado-negro":["alfombra-salvia-yute-natural-y-negro-a-pedido"],"005-almendra-de-yute-natural":["alfombra-almendra-yute-natural-a-pedido"],"006-almendra-de-yute-negro":["alfombra-almendra-yute-negro-a-pedido"],"007-amara-blanco":["alfombra-amara-white-7fggt"],"008-anbu":["alfombra-anbu-160x220"],"009-cala-natural-y-gris-claro":["alfombra-nitya-natural-y-gris-claro-1dot5"],"010-cata-marron":["alfombra-cata-120x180-marron"],"011-celi-tostado-rayas-negras":["alfombra-kiran-tostado-rayas-negras-ht0t5"],"012-cenia-natural-rayas-negras":["alfombra-tara-natural-rayas-negras-dqkde"],"013-chaco-gris":["alfombra-chaco-gris-240x160"],"014-chaco-natural":["alfombra-chaco-natural-150x180-a-pedido-1yxg7","alfombra-chaco-natural-240x160"],"015-chaco-tostado":["alfombra-chaco-tostado-200x400-a-pedido-b1w4r","alfombra-chaco-tostado-240x200-a-pedido"],"016-cira-black":["alfombra-mira-tostado-y-negro-1d96u"],"017-cira-white":["alfombra-naina-arena-y-blanco-omdxw"],"018-cora-tostado-y-negro":["alfombra-veda-tostado-y-negro-12r6w"],"019-cuma-negro":["alfombra-kavya-negro-m5vbr"],"020-delhi":["alfombra-delhi-50x80"],"021-fakir-marron":["alfombra-fakir-marron-e70t2"],"022-fakir-negro":["alfombra-fakir-black-jr1ir"],"023-formosa":["alfombra-formosa-190x230"],"024-kaia":["alfombra-kaia-150x230-85waj"],"025-lino-de-sisal":["alfombra-lino-de-sisal-200x200-a-pedido-1l1ot","alfombra-lino-de-sisal-300x600-a-pedido-fef59","alfombra-lino-sisal-a-pedido-ifz61"],"026-lino-de-sisal-bordo":["alfombra-lino-sisal-natural-y-yute-color-a-pedido-dd79b"],"027-lino-de-sisal-color":["alfombra-lino-sisal-color-a-pedido-1jsar"],"028-lino-de-sisal-gris":["alfombra-sisal-gris-a-pedido-mw7j0"],"029-lino-de-sisal-gris-oscuro":["alfombra-lino-sisal-natural-y-yute-color-a-pedido-nvszv"],"030-lino-de-sisal-oliva":["alfombra-lino-oliva-300x400-kwf87"],"031-lino-de-sisal-rayas-negras":["alfombra-lino-sisal-rayada-a-pedido"],"032-lino-de-sisal-rayas-oliva":["alfombra-lino-sisal-y-yute-color-a-pedido-fc4x7"],"033-lino-de-sisal-tostado-con-borde-de-cuero-negro":["alfombra-lino-de-sisal-tostado-con-borde-de-cuero-negro-70x140-a-pedido-3xxkr"],"034-lino-de-yute-beige":["alfombra-lino-de-yute-beige-300x250-a-pedido-1owb5"],"035-lino-de-yute-chocolate":["alfombra-lino-yute-chocolate-300x350-a-pedido-1k2qg"],"036-lino-de-yute-gris":["alfombra-lino-yute-gris-a-pedido"],"037-lino-de-yute-gris-oscuro":["alfombra-lino-yute-gris-oscuro-a-pedido-8axt7"],"038-lino-de-yute-maiz":["alfombra-lino-rectangulos-a-pedido-3vtih"],"039-lino-de-yute-natural":["alfombra-lino-de-yute-natural-280x250-a-pedido-1ogfr","alfombra-lino-de-yute-natural-350x400-a-pedido-crxb4","alfombra-lino-yute-natural-a-pedido"],"040-lino-de-yute-natural-con-recuadro-negro":["alfombra-lino-de-yute-natural-con-recuadro-negro-250x250-a-pedido-1tahz"],"041-lino-de-yute-natural-rayas-negras":["alfombra-lino-rayada-200x200-1rwrz"],"042-lino-de-yute-natural-y-negro":["alfombra-lino-yute-natural-y-negro-a-pedido"],"043-lino-de-yute-negro":["alfombra-lino-yute-negro-a-pedido"],"044-lino-de-yute-negro-rayas-grises":["alfombra-lino-yute-negro-rayada-gris-a-pedido-8lw2r"],"045-lino-de-yute-negro-y-rayas-marron":["alfombra-lino-yute-negra-a-pedido-qtbc6"],"046-lino-de-yute-rayada-marron-y-negro":["alfombra-lino-de-yute-rayada-marron-y-negro-a-pedido-9lb80"],"047-lino-de-yute-rayas-de-colores":["alfombra-lino-yute-rayada-colores-a-pedido-mccqx"],"048-lino-de-yute-rayitas-negro":["alfombra-lino-de-yute-rayitas-negro-290x230-a-pedido-82o3d","alfombra-lino-yute-rayada-a-pedido-m6udq"],"049-lino-de-yute-recuadro":["alfombra-lino-yute-rayada-color-eleccion-a-pedido"],"050-lino-de-yute-tricolor":["alfombra-lino-yute-3-colores-nhknu"],"051-lino-de-yute-verde":["alfombra-lino-yute-verde-a-pedido-fysee"],"052-lino-de-yute-y-sisal":["alfombra-lino-yute-natural-y-sisal-a-pedido"],"053-lino-de-yute-y-sisal-rayada":["alfombra-lino-rayas-yute-y-sisal-a-pedido-ulm3a"],"054-lino-yute-pasillo-black":["alfombra-lino-yute-pasillo-black-70x220-a-pedido-nrvjy"],"055-maca-de-sisal":["alfombra-maca-sisal-a-pedido"],"056-maca-marron":["alfombra-maca-lisa-marron-a-pedido-8lsi4"],"057-maca-natural":["alfombra-maca-natural-200x240-a-pedido-emhvz","alfombra-maca-lisa-a-pedido"],"058-maca-rayas":["alfombra-maca-rayada-a-pedido"],"059-maite":["alfombra-maite"],"060-malva":["alfombra-malva-160x230","alfombra-malva-170x170-59lgh","alfombra-malva-250x300-3i41s","alfombra-malva-a-pedido"],"061-malva-costado-de-cama":["alfombra-malva-70x160-a-pedido-es64j"],"062-mendoza":["alfombra-mendoza-200x220-en-stock-zv7w8","alfombra-mendoza-200x250-154b4"],"063-mendoza-ceniza-y-negro":["alfombra-mendoza-pedido-kfkbu"],"064-mendoza-gris-y-natural":["alfombra-mendoza-200x260-1y9zb"],"065-mendoza-jaspeada-bordo-y-arena":["alfombra-mendoza-jaspeada-bordo-y-arena-colores-19-y-29-260x250-a-pedido-11jnx"],"066-mendoza-jaspeada-gris":["alfombra-mendoza-jaspeada-gris-260x170-a-pedido-7u65v","alfombra-mendoza-jaspeada-pedido-1y8i4"],"067-mendoza-jaspeada-marron":["alfombra-mendoza-jaspeada-marron-a-pedido-fr8xq"],"069-mendoza-natural":["alfombra-mendoza-natural-150x230-a-pedido-1x445","alfombra-mendoza-natural-200x220-a-pedido-qc4lo","alfombra-mendoza-natural-260x125-a-pedido-18qbq","alfombra-mendoza-natural-260x170-a-pedido-1o78k","alfombra-mendoza-pedido-m9fz6"],"071-mendoza-natural-y-negro":["alfombra-mendoza-natural-y-negro-200x270-a-pedido-1hgyx"],"072-mendoza-tostado":["alfombra-mendoza-tostado-200x220-a-pedido-hhasr","alfombra-mendoza-tostado-200x230-a-pedido-123xp","alfombra-mendoza-tostado-260x350-a-pedido-zfbvx","alfombra-mendoza-pedido-copia-1dguf"],"073-mendoza-tostado-y-natural":["alfombra-mendoza-tostado-y-natural-200x230-a-pedido-11hm7","alfombra-mendoza-tostado-y-natural-260x260-a-pedido-1wcyl","alfombra-mendoza-a-pedido-1fijc"],"074-mendoza-tostado-y-negro":["alfombra-mendoza-tostado-y-negro-150x270-a-pedido-oz0ng","alfombra-mendoza-pedido-c6j7v"],"075-mendoza-tostado-natural-y-negro":["alfombra-mendoza-pedido-lc77b"],"076-misiones":["alfombra-misiones-260x360-a-pedido-frjvk"],"077-monte":["alfombra-monte-185x215"],"078-mora-vison":["alfombra-mora-160x230-vison","alfombra-mora-vison-a-pedido"],"079-pasillo-lino-de-sisal-bordo":["alfombra-lino-bordo-pasillo-a-pedido-9928e"],"080-pasillo-lino-de-sisal-gris":["alfombra-lino-sisal-pasillo-grey-a-pedido-m4kyk"],"081-pasillo-lino-de-sisal-gris-negro-y-natural":["alfombra-pasillo-lino-de-sisal-gris-negro-y-natural-140x380-a-pedido-weqbz","alfombra-lino-sisal-gris-pasillo-a-pedido-14xmh"],"082-pasillo-lino-de-sisal-lima":["alfombra-lino-pasillo-lima-90x290-1kzfr"],"083-pasillo-lino-de-sisal-marron":["alfombra-pasillo-lino-de-sisal-marron-60x200-a-pedido-3ncj3","alfombra-lino-pasillo-sisal-marron-a-pedido-17nam"],"084-pasillo-lino-de-sisal-negro":["alfombra-lino-sisal-negro-pasillo-a-pedido-1x7gd"],"085-pasillo-lino-de-sisal-negro-y-naranja":["alfombra-lino-yute-lineas-color-a-pedido-73qhf"],"086-pasillo-lino-de-sisal-oliva":["alfombra-lino-sisal-pasillo-a-pedido-copia-3d9gt"],"087-pasillo-lino-de-sisal-rayas-gris":["alfombra-lino-pasillo-grey-80x300-a-pedido-1y967"],"088-pasillo-lino-de-sisal-rayas-gris-oscuro":["alfombra-lino-pasillo-a-pedido-mf1wu"],"089-pasillo-lino-de-sisal-verde-botella":["alfombra-lino-sisal-botella-pasillo-a-pedido-1so0p"],"090-pasillo-lino-de-sisal-verde-ingles":["alfombra-lino-yute-verde-ingles-a-pedido-1ixfd"],"091-pasillo-lino-de-yute-azul":["alfombra-lino-yute-pasillo-blue-a-pedido-1ykww"],"092-pasillo-lino-de-yute-bordo":["alfombra-lino-green-pasillo-a-pedido-copia-1xg23"],"093-pasillo-lino-de-yute-lineas-negras":["alfombra-lino-yute-lineas-a-pedido-njyh3"],"094-pasillo-lino-de-yute-lineas-verdes":["alfombra-lino-yute-lineas-green-nr7z2"],"095-pasillo-lino-de-yute-natural":["alfombra-pasillo-lino-de-yute-natural-60x170-a-pedido-2kf57"],"096-pasillo-lino-de-yute-negro-y-marron":["alfombra-lino-yute-lineas-brown-a-pedido-79j8t"],"097-pasillo-lino-de-yute-peinecillo":["alfombra-lino-pasillo-a-pedido-j7eqs"],"098-pasillo-mendoza-gris-y-negro":["alfombra-mendoza-pasillo-a-pedido-51iwx"],"099-pasillo-mendoza-natural-y-bordo":["alfombra-mendoza-pasillo-60x200-a-pedido-hfgm4"],"100-pasillo-mendoza-natural-y-negro":["alfombra-pasillo-mendoza-natural-y-negro-80x170-a-pedido-1q08q","alfombra-mendoza-pasillo-80x260-1o0va","alfombra-mendoza-pasillo-a-pedido-yuu71"],"101-pasillo-mendoza-negro-y-tostado":["alfombra-mendoza-pasillo-a-pedido-ten57"],"102-pasillo-mendoza-tostado":["alfombra-pasillo-mendoza-tostado-60x170-a-pedido-1q5i9","alfombra-mendoza-pasillo-a-pedido-11qd9"],"103-pasillo-mendoza-tostado-rayas-verdes":["alfombra-mendoza-pasillo-a-pedido-1o8jn"],"104-pasillo-mendoza-tostado-y-natural":["alfombra-mendoza-pasillo-a-pedido-1vyzt"],"105-pasillo-mendoza-tostado-y-negro":["alfombra-pasillo-mendoza-tostado-y-negro-60x180-a-pedido-11gcd","alfombra-pasillo-mendoza-tostado-y-negro-80x150-a-pedido-j8erf","alfombra-mendoza-pasillo-80x260-1m1nn","alfombra-mendoza-260x70-a-pedido-3nrof"],"106-pasillo-mendoza-tostado-y-negro-multirrayas":["alfombra-mendoza-pasillo-a-pedido-nvv51"],"107-pasillo-salta":["alfombra-salta-pasillo-a-pedido-1v8g9"],"108-persa-arena":["alfombra-persa-arena-200x290-2slny"],"109-persa-beige":["alfombra-persa-beige-200x250-a-pedido-1neq5"],"110-persa-gris":["alfombra-persa-gris-200x230"],"111-persa-gris-verdoso":["alfombra-persa-grey"],"112-persa-habano":["alfombra-persa-habano-200x230"],"113-persa-mila":["alfombra-persa-devika-gris-y-rosa-viejo-e3eq2"],"114-persa-moka":["alfombra-persa-rani-negro-y-gris-3ikkg"],"115-persa-muna":["alfombra-persa-leela-natural-y-rosa-viejo-1wjm7"],"116-persa-negro-y-gris":["alfombra-persa-negro-200x230"],"117-persa-tavi":["alfombra-persa-anaya-gris-verdoso-y-natural-abc1m"],"118-persa-tika":["alfombra-persa-ishani-tostado-1rf45"],"119-persa-tostado":["alfombra-persa-tostado-200x230"],"120-ram":["alfombra-ram"],"121-redonda-lino-de-yute-marron":["alfombra-lino-yute-natural-160-diametro-a-pedido"],"122-redonda-lino-de-yute-negro":["alfombra-lino-redonda-black-a-pedido-zazem"],"123-rishit":["alfombra-rishit-150x230-ftoqt"],"124-salta-arena-y-chocolate":["alfombra-salta-200x250-1sbsw"],"125-salta-bicolor":["alfombra-salta-bicolor-a-pedido-ansag"],"126-salta-blanco-y-gris":["alfombra-salta-200x2002"],"127-salta-chocolate-y-blanco":["alfombra-salta-185x2302"],"128-salta-gris-claro":["alfombra-salta-185x2005"],"129-salta-gris-claro-y-blanco-tiza":["alfombra-salta-185x2101"],"130-salta-gris-oscuro-y-natural":["alfombra-telar-185x2001"],"131-salta-peinecillo-blanco-y-negro":["alfombra-salta-peinecillo-blanco-y-negro-260x300-a-pedido-jozjy"],"132-salta-rayada":["alfombra-salta-rayada-240x300-a-pedido-dp7u3","alfombra-salta-260x180-1yswu","alfombra-salta-150x200-a-pedido-8edso"],"133-salta-tostado":["alfombra-telar-185x2303"],"134-salta-tostado-rayas-chocolate":["alfombra-salta-200x250-copia-57i4e"],"135-salta-tostado-y-blanco":["alfombra-salta-200x200-1oh4r","alfombra-salta-200x250-a-pedido-1f8xh"],"136-tanea":["alfombra-tanea"],"137-tanya":["alfombra-tanya"],"138-tucuman":["alfombra-tucuman-190x230"]};
+/* probador general (pagina /probador-virtual/): el titulo y la explicacion ya estan en la pagina, no se repiten aca */
+if(!window.FSIM){ var _h=document.querySelector(".fs-head"), _s=document.querySelector(".fs-sub"); if(_h) _h.style.display="none"; if(_s) _s.style.display="none"; }
 if(window.FSIM&&FSIM.h&&!FSIM.foto){ for(var fid in FOTOS){ if(FOTOS[fid].indexOf(FSIM.h)>=0){ FSIM.foto="https://cdn.jsdelivr.net/gh/finiahome/finia-simulador@9f77fdfe37c5ea911a723da2ee2d4a19d4be50e7/cen/"+fid+".jpg"; break; } } }
 var LINES = {
   lana:{name:"Lana reciclada lavable", sub:"Mendoza, Salta, Chaco… Van al lavarropas", sw:"repeating-linear-gradient(0deg,#D8C6A3 0 3px,#C3AC85 3px 5px)", pat:"lana",
     url:"/alfombras/lavables/lana-reciclada/", urlMed:"/alfombras/a-medida/lana-lavable-a-medida/", medida:true, maxCorto:260,
     sizes:[[150,200,709300],[150,300,1044800],[200,200,933000],[200,300,1380300],[260,200,1201300],[260,300,1782800],[260,400,2364300]],
     pas:[[60,150,288600],[60,200,347400],[60,260,417800],[80,150,347400],[80,200,425700],[80,260,519800],[100,150,406200],[100,200,504100],[100,260,621700]]},
-  yute:{name:"Yute y sisal", sub:"Lino de yute o sisal, con antideslizante", sw:"repeating-linear-gradient(90deg,#B99B67 0 2px,#CDB283 2px 4px),#B99B67", pat:"yute",
+  yute:{name:"Yute y sisal", sub:"Lino o Almendra de yute o sisal, con antideslizante", sw:"repeating-linear-gradient(90deg,#B99B67 0 2px,#CDB283 2px 4px),#B99B67", pat:"yute",
     url:"/alfombras/a-medida/yute-y-sisal-a-medida/", urlMed:"/alfombras/a-medida/yute-y-sisal-a-medida/", medida:true, redonda:true,
     sizes:[[160,230,1484500],[200,300,2349500],[250,350,3374800],[300,400,4586700]],
     pas:[[80,200,708900],[80,300,1007200],[80,400,1305500],[80,500,1603800],[90,200,783500],[90,300,1119100],[90,400,1454700],[90,500,1790300],[100,200,858100],[100,300,1230900],[100,400,1603800],[100,500,1976700]]},
-  persa:{name:"Persas lavables", sub:"Persa a pedido en lana reciclada", sw:"radial-gradient(circle,#6E5A48 0 3px,transparent 4px),#9C8670;box-shadow:inset 0 0 0 3px #6E5A48", pat:"persa",
+  persa:{name:"Persas lavables", sub:"Persas de lana reciclada", sw:"radial-gradient(circle,#6E5A48 0 3px,transparent 4px),#9C8670;box-shadow:inset 0 0 0 3px #6E5A48", pat:"persa",
     url:"/alfombras/a-medida/persas-a-medida/", urlMed:"/alfombras/a-medida/persas-a-medida/", medida:true, maxCorto:260,
     sizes:[[200,200,841800],[200,250,876300],[200,300,910800]], pas:[]},
-  sint:{name:"Sintéticas lavables", sub:"Preventa: polipropileno y PET, interior y exterior", sw:"repeating-linear-gradient(0deg,#D5C4A2 0 6px,#3F3D38 6px 7px)", pat:"sint",
+  sint:{name:"Sintéticas lavables", sub:"Lisas, rayadas y persas, aptas interior y exterior", sw:"repeating-linear-gradient(0deg,#D5C4A2 0 6px,#3F3D38 6px 7px)", pat:"sint",
     url:"/preventa/", urlMed:"/preventa/", medida:false, desde:true,
     sizes:[[160,230,687875],[200,300,1054500],[250,350,1489000],[300,400,2002625]], pas:[]}
 };
@@ -213,6 +215,12 @@ var AMB = [
   {id:"galeria",name:"Galería",ico:'<path d="M2 3h20"/><rect x="4" y="6" width="16" height="13" rx=".5"/><rect x="8" y="8" width="8" height="3" rx="1"/><rect x="10" y="13" width="4" height="3"/><circle cx="3" cy="21.5" r=".9"/><circle cx="12" cy="21.5" r=".9"/><circle cx="21" cy="21.5" r=".9"/>'}
 ];
 
+var DESC = {
+  lana:"<b>Lana reciclada lavable:</b> tejidas en telar con lana recuperada, suaves y lavables en el lavarropas. Ideales con chicos y mascotas.",
+  yute:"<b>Yute y sisal:</b> fibras naturales, firmes y resistentes al tránsito. Lino o Almendra, con antideslizante y a medida.",
+  persa:"<b>Persas lavables:</b> el diseño persa clásico en lana reciclada, que se lava en el lavarropas.",
+  sint:"<b>Sintéticas lavables:</b> polipropileno y PET, no absorben y se limpian fácil. Lisas, rayadas y persas, aptas interior y exterior."
+};
 var TIPS = {
   living:"<b>Nuestro consejo:</b> en living la <b>lana reciclada</b> funciona perfecto (es lavable, ideal con chicos y mascotas). Si buscás fibra natural, yute o sisal.",
   comedor:"<b>Nuestro consejo:</b> en comedor van primero las <b>sintéticas de preventa</b>: firmes, no se traban con las sillas y son 100% lavables. Después, <b>sisal</b> en un tono más oscuro.",
@@ -784,7 +792,7 @@ function renderLines(){
     var L=LINES[id], ok=lineAvailable(id);
     return '<button type="button" data-l="'+id+'" aria-pressed="'+(id===S.line)+'"'+(ok?"":" disabled")+'><span class="sw" style="background:'+L.sw+'"></span><span><b>'+L.name+'</b><small>'+(ok?L.sub:"No se hace para este ambiente")+'</small></span></button>';
   }).join("");
-  $("tip").innerHTML=TIPS[S.amb];
+  $("tip").innerHTML=(DESC[S.line]?DESC[S.line]+"<br><br>":"")+TIPS[S.amb];
 }
 function sizeLvl(n,rec,sel){
   var os=S.sel, orot=S.rot; S.sel=sel; S.rot=false;
