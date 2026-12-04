@@ -1,0 +1,345 @@
+{
+ "001-almendra-de-sisal": {
+  "n": 1,
+  "archivo": "tex/001-almendra-de-sisal.jpg",
+  "entera": 0,
+  "texw": 45,
+  "texl": 45
+ },
+ "005-almendra-de-yute-natural": {
+  "n": 2,
+  "archivo": "tex/005-almendra-de-yute-natural.jpg",
+  "entera": 0,
+  "texw": 45,
+  "texl": 45
+ },
+ "006-almendra-de-yute-negro": {
+  "n": 3,
+  "archivo": "tex/006-almendra-de-yute-negro.jpg",
+  "entera": 0,
+  "texw": 45,
+  "texl": 45
+ },
+ "007-amara-blanco": {
+  "n": 4,
+  "archivo": "tex/007-amara-blanco.jpg",
+  "entera": 1,
+  "texw": 200,
+  "texl": 300
+ },
+ "010-cata-marron": {
+  "n": 5,
+  "archivo": "tex/010-cata-marron.jpg",
+  "entera": 0,
+  "texw": 36.8,
+  "texl": 41.1
+ },
+ "013-chaco-gris": {
+  "n": 6,
+  "archivo": "tex/013-chaco-gris.jpg",
+  "entera": 0,
+  "texw": 45,
+  "texl": 45
+ },
+ "014-chaco-natural": {
+  "n": 7,
+  "archivo": "tex/014-chaco-natural.jpg",
+  "entera": 0,
+  "texw": 42.7,
+  "texl": 42.5
+ },
+ "015-chaco-tostado": {
+  "n": 8,
+  "archivo": "tex/015-chaco-tostado.jpg",
+  "entera": 0,
+  "texw": 45,
+  "texl": 45
+ },
+ "016-cira-black": {
+  "n": 9,
+  "archivo": "tex/016-cira-black.jpg",
+  "entera": 0,
+  "texw": 32.5,
+  "texl": 27.4
+ },
+ "017-cira-white": {
+  "n": 10,
+  "archivo": "tex/017-cira-white.jpg",
+  "entera": 0,
+  "texw": 35.5,
+  "texl": 29.1
+ },
+ "021-fakir-marron": {
+  "n": 11,
+  "archivo": "tex/021-fakir-marron.jpg",
+  "entera": 0,
+  "texw": 45,
+  "texl": 45
+ },
+ "022-fakir-negro": {
+  "n": 12,
+  "archivo": "tex/022-fakir-negro.jpg",
+  "entera": 0,
+  "texw": 45,
+  "texl": 45
+ },
+ "024-kaia": {
+  "n": 13,
+  "archivo": "tex/024-kaia.jpg",
+  "entera": 0,
+  "texw": 45,
+  "texl": 45
+ },
+ "025-lino-de-sisal": {
+  "n": 14,
+  "archivo": "tex/025-lino-de-sisal.jpg",
+  "entera": 0,
+  "texw": 45,
+  "texl": 45
+ },
+ "026-lino-de-sisal-bordo": {
+  "n": 15,
+  "archivo": "tex/026-lino-de-sisal-bordo.jpg",
+  "entera": 0,
+  "texw": 30.6,
+  "texl": 23.8
+ },
+ "028-lino-de-sisal-gris": {
+  "n": 16,
+  "archivo": "tex/028-lino-de-sisal-gris.jpg",
+  "entera": 0,
+  "texw": 45,
+  "texl": 45
+ },
+ "034-lino-de-yute-beige": {
+  "n": 17,
+  "archivo": "tex/034-lino-de-yute-beige.jpg",
+  "entera": 0,
+  "texw": 45,
+  "texl": 45
+ },
+ "035-lino-de-yute-chocolate": {
+  "n": 18,
+  "archivo": "tex/035-lino-de-yute-chocolate.jpg",
+  "entera": 0,
+  "texw": 30.6,
+  "texl": 33.4
+ },
+ "036-lino-de-yute-gris": {
+  "n": 19,
+  "archivo": "tex/036-lino-de-yute-gris.jpg",
+  "entera": 0,
+  "texw": 30.6,
+  "texl": 46.2
+ },
+ "037-lino-de-yute-gris-oscuro": {
+  "n": 20,
+  "archivo": "tex/037-lino-de-yute-gris-oscuro.jpg",
+  "entera": 0,
+  "texw": 33.4,
+  "texl": 37.6
+ },
+ "039-lino-de-yute-natural": {
+  "n": 21,
+  "archivo": "tex/039-lino-de-yute-natural.jpg",
+  "entera": 0,
+  "texw": 23.8,
+  "texl": 20.8
+ },
+ "043-lino-de-yute-negro": {
+  "n": 22,
+  "archivo": "tex/043-lino-de-yute-negro.jpg",
+  "entera": 0,
+  "texw": 30.6,
+  "texl": 45.8
+ },
+ "051-lino-de-yute-verde": {
+  "n": 23,
+  "archivo": "tex/051-lino-de-yute-verde.jpg",
+  "entera": 0,
+  "texw": 30.6,
+  "texl": 46.4
+ },
+ "055-maca-de-sisal": {
+  "n": 24,
+  "archivo": "tex/055-maca-de-sisal.jpg",
+  "entera": 0,
+  "texw": 45,
+  "texl": 45
+ },
+ "056-maca-marron": {
+  "n": 25,
+  "archivo": "tex/056-maca-marron.jpg",
+  "entera": 0,
+  "texw": 45,
+  "texl": 45
+ },
+ "057-maca-natural": {
+  "n": 26,
+  "archivo": "tex/057-maca-natural.jpg",
+  "entera": 0,
+  "texw": 45,
+  "texl": 45
+ },
+ "060-malva": {
+  "n": 27,
+  "archivo": "tex/060-malva.jpg",
+  "entera": 0,
+  "texw": 30.6,
+  "texl": 19.6
+ },
+ "066-mendoza-jaspeada-gris": {
+  "n": 28,
+  "archivo": "tex/066-mendoza-jaspeada-gris.jpg",
+  "entera": 0,
+  "texw": 45,
+  "texl": 45
+ },
+ "067-mendoza-jaspeada-marron": {
+  "n": 29,
+  "archivo": "tex/067-mendoza-jaspeada-marron.jpg",
+  "entera": 0,
+  "texw": 30.6,
+  "texl": 33.3
+ },
+ "069-mendoza-natural": {
+  "n": 30,
+  "archivo": "tex/069-mendoza-natural.jpg",
+  "entera": 0,
+  "texw": 36.4,
+  "texl": 39.5
+ },
+ "072-mendoza-tostado": {
+  "n": 31,
+  "archivo": "tex/072-mendoza-tostado.jpg",
+  "entera": 0,
+  "texw": 34.3,
+  "texl": 36.6
+ },
+ "078-mora-vison": {
+  "n": 32,
+  "archivo": "tex/078-mora-vison.jpg",
+  "entera": 0,
+  "texw": 45,
+  "texl": 45
+ },
+ "002-almendra-de-sisal-con-encadenado-de-yute": {
+  "n": 33,
+  "archivo": "tex/002-almendra-de-sisal-con-encadenado-de-yute.jpg",
+  "entera": 1,
+  "texw": 0,
+  "texl": 0
+ },
+ "003-almendra-de-yute-con-encadenado-de-sisal": {
+  "n": 34,
+  "archivo": "tex/003-almendra-de-yute-con-encadenado-de-sisal.jpg",
+  "entera": 1,
+  "texw": 0,
+  "texl": 0
+ },
+ "004-almendra-de-yute-con-encadenado-negro": {
+  "n": 35,
+  "archivo": "tex/004-almendra-de-yute-con-encadenado-negro.jpg",
+  "entera": 1,
+  "texw": 0,
+  "texl": 0
+ },
+ "008-anbu": {
+  "n": 36,
+  "archivo": "tex/008-anbu.jpg",
+  "entera": 1,
+  "texw": 0,
+  "texl": 0
+ },
+ "009-cala-natural-y-gris-claro": {
+  "n": 37,
+  "archivo": "tex/009-cala-natural-y-gris-claro.jpg",
+  "entera": 1,
+  "texw": 0,
+  "texl": 0
+ },
+ "011-celi-tostado-rayas-negras": {
+  "n": 38,
+  "archivo": "tex/011-celi-tostado-rayas-negras.jpg",
+  "entera": 1,
+  "texw": 200,
+  "texl": 300
+ },
+ "012-cenia-natural-rayas-negras": {
+  "n": 39,
+  "archivo": "tex/012-cenia-natural-rayas-negras.jpg",
+  "entera": 1,
+  "texw": 0,
+  "texl": 0
+ },
+ "018-cora-tostado-y-negro": {
+  "n": 40,
+  "archivo": "tex/018-cora-tostado-y-negro.jpg",
+  "entera": 1,
+  "texw": 0,
+  "texl": 0
+ },
+ "030-lino-de-sisal-oliva": {
+  "n": 41,
+  "archivo": "tex/030-lino-de-sisal-oliva.jpg",
+  "entera": 1,
+  "texw": 200,
+  "texl": 300
+ },
+ "109-persa-beige": {
+  "n": 42,
+  "archivo": "tex/109-persa-beige.jpg",
+  "entera": 1,
+  "texw": 0,
+  "texl": 0
+ },
+ "121-redonda-lino-de-yute-marron": {
+  "n": 43,
+  "archivo": "tex/121-redonda-lino-de-yute-marron.jpg",
+  "entera": 0,
+  "texw": 45,
+  "texl": 45
+ },
+ "122-redonda-lino-de-yute-negro": {
+  "n": 44,
+  "archivo": "tex/122-redonda-lino-de-yute-negro.jpg",
+  "entera": 0,
+  "texw": 45,
+  "texl": 45
+ },
+ "123-rishit": {
+  "n": 45,
+  "archivo": "tex/123-rishit.jpg",
+  "entera": 0,
+  "texw": 45,
+  "texl": 45
+ },
+ "128-salta-gris-claro": {
+  "n": 46,
+  "archivo": "tex/128-salta-gris-claro.jpg",
+  "entera": 0,
+  "texw": 45,
+  "texl": 45
+ },
+ "133-salta-tostado": {
+  "n": 47,
+  "archivo": "tex/133-salta-tostado.jpg",
+  "entera": 0,
+  "texw": 45,
+  "texl": 45
+ },
+ "136-tanea": {
+  "n": 48,
+  "archivo": "tex/136-tanea.jpg",
+  "entera": 0,
+  "texw": 45,
+  "texl": 45
+ },
+ "137-tanya": {
+  "n": 49,
+  "archivo": "tex/137-tanya.jpg",
+  "entera": 0,
+  "texw": 45,
+  "texl": 45
+ }
+}
