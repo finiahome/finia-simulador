@@ -450,7 +450,7 @@ var n=0;(function loop(){ var b=topLink(); if(b==="no") return; var a=build(n>=4
     var h='<div class="fin-faq"><h2>Preguntas frecuentes</h2>';
     for(var i=0;i<Q.length;i++)h+='<details><summary>'+Q[i][0]+'</summary><div class="fin-faq-a">'+Q[i][1]+'</div></details>';
     h+='</div>';
-    uc.insertAdjacentHTML('beforebegin',h);
+    var dw=uc.closest('[data-store^="product-description"]'),tit=dw&&[].filter.call(dw.children,function(e){return /^\s*Descripci[oó]n\s*$/i.test(e.textContent);})[0];(tit||uc).insertAdjacentHTML('beforebegin',h);
     try{var ld={'@context':'https://schema.org','@type':'FAQPage','mainEntity':Q.map(function(q){var d=document.createElement('div');d.innerHTML=q[1];return {'@type':'Question','name':q[0],'acceptedAnswer':{'@type':'Answer','text':d.textContent}};})};
       var sc=document.createElement('script');sc.type='application/ld+json';sc.textContent=JSON.stringify(ld);document.head.appendChild(sc);}catch(e){}
     return true;
