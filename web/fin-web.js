@@ -363,7 +363,7 @@ var n=0;(function loop(){ var b=topLink(); if(b==="no") return; var a=build(n>=4
 
   var css=document.createElement('style');
   css.textContent=
-  ".fin-faq{margin:28px 0 8px;font-family:'Instrument Sans',sans-serif;color:#3F3D38}"+
+  ".fin-faq{margin:8px 0 28px;font-family:'Instrument Sans',sans-serif;color:#3F3D38}"+
   ".fin-faq h2{font:700 22px/1.2 'Instrument Sans',sans-serif;color:"+OL+";margin:0 0 12px}"+
   ".fin-faq details{border-top:1px solid #dcdcd0}.fin-faq details:last-of-type{border-bottom:1px solid #dcdcd0}"+
   ".fin-faq summary{list-style:none;cursor:pointer;padding:14px 32px 14px 0;position:relative;font:600 16px/1.35 'Instrument Sans',sans-serif;color:#3F3D38}"+
@@ -371,6 +371,7 @@ var n=0;(function loop(){ var b=topLink(); if(b==="no") return; var a=build(n>=4
   ".fin-faq summary:after{content:'+';position:absolute;right:4px;top:10px;font:400 24px/1 'Instrument Sans',sans-serif;color:"+OL+"}"+
   ".fin-faq details[open] summary:after{content:'\\2212'}"+
   ".fin-faq .fin-faq-a{padding:0 0 16px;font-size:15px;line-height:1.55;color:#4A4848}"+
+  ".fin-faq .fin-faq-a strong{font-weight:700;color:"+OL+"}"+
   ".fin-faq .fin-faq-a a{color:"+OL+";text-decoration:underline}"+
   ".fin-circ{margin:22px auto 14px;padding:0 12px;font-family:'Instrument Sans',sans-serif}"+
   ".fin-circ ul{display:flex;gap:22px;justify-content:center;list-style:none;margin:0;padding:4px 2px 8px;overflow-x:auto;scrollbar-width:none}"+
@@ -423,6 +424,7 @@ var n=0;(function loop(){ var b=topLink(); if(b==="no") return; var a=build(n>=4
     var anti=pedido?', y trae antideslizante incorporado: no se mueve ni se arruga':'';
     var WA='<a href="https://wa.me/5491125860702" target="_blank" rel="noopener">WhatsApp</a>';
     var Q=[];
+    Q.push(['¿Tiene cambio o devolución?','<strong>Sí, tenés cambio o devolución sin cargo y sin moverte de tu casa.</strong> <strong>Andreani la retira en tu puerta</strong>, no hace falta ir a ninguna sucursal. Tenés <strong>10 días corridos</strong> desde que la recibís, por única vez, sin uso y en su empaque. Para pedirlo, escribinos a <strong>info@finiahome.com.ar</strong> con el asunto «Cambio» o «Devolución» y tu número de pedido. Más info en la <a href="/politica-de-cambios/">política de cambios</a>.']);
     Q.push(['¿Cuánto tarda en llegar?', pedido
       ? 'La hacemos a pedido para vos: la producción lleva '+plazo+' y después la enviamos gratis a todo el país. Cuando sale, te llega por mail el número de seguimiento.'
       : 'Está lista para enviar: la despachamos esa semana o la siguiente, con envío gratis a todo el país. Cuando sale, te llega por mail el número de seguimiento.']);
@@ -430,9 +432,9 @@ var n=0;(function loop(){ var b=topLink(); if(b==="no") return; var a=build(n>=4
     var limp={
       sisal:'El sisal es de muy bajo mantenimiento: alcanza con aspirarla de vez en cuando, sin cepillo y con succión suave. Si se mancha, absorbé enseguida con un paño seco y limpiá solo esa zona con una esponja apenas húmeda y jabón neutro. No va al lavarropas.',
       yute:'Alcanza con aspirarla de vez en cuando, sin cepillo y con succión suave. Si se mancha, absorbé enseguida con un paño seco y limpiá solo esa zona con una esponja apenas húmeda y jabón neutro. Conviene mojarla lo menos posible y no va al lavarropas.',
-      sint:'Es sintética y muy fácil de limpiar. En la descripción de arriba tenés cómo lavarla y en <a href="/mantenimiento-y-limpieza-de-alfombras/">Mantenimiento y limpieza</a> está la guía completa.',
+      sint:'Es sintética y muy fácil de limpiar. En la descripción tenés cómo lavarla y en <a href="/mantenimiento-y-limpieza-de-alfombras/">Mantenimiento y limpieza</a> está la guía completa.',
       lana:'Alcanza con aspirarla de vez en cuando, sin cepillo y con succión suave. Si se mancha, absorbé enseguida con un paño seco y limpiá esa zona con agua y jabón neutro dando golpecitos. Para una limpieza profunda, un servicio profesional.',
-      otro:'En la descripción de arriba tenés cómo cuidarla y en <a href="/mantenimiento-y-limpieza-de-alfombras/">Mantenimiento y limpieza</a> está la guía completa.'
+      otro:'En la descripción tenés cómo cuidarla y en <a href="/mantenimiento-y-limpieza-de-alfombras/">Mantenimiento y limpieza</a> está la guía completa.'
     };
     Q.push(['¿Cómo se limpia?',limp[mat]]);
     var chicos={
@@ -445,11 +447,10 @@ var n=0;(function loop(){ var b=topLink(); if(b==="no") return; var a=build(n>=4
     Q.push(['¿Sirve si tengo chicos o mascotas?',chicos[mat]]);
     Q.push(['¿Cómo puedo pagar?','Con tarjeta en hasta 6 cuotas sin interés, o con 20% de descuento pagando por transferencia o depósito. El envío es gratis a todo el país.']);
     if(pedido) Q.push(['¿La pueden hacer en otra medida?','Sí: además de las medidas de la lista, la hacemos a medida en el tamaño que necesites. Escribinos por '+WA+' y te pasamos el precio.']);
-    else Q.push(['¿Tiene cambio?','Sí. Tenés 10 días corridos desde que la recibís para cambiarla o devolverla sin cargo, una sola vez, sin uso y en su empaque. Más info en la <a href="/politica-de-cambios/">política de cambios</a>.']);
     var h='<div class="fin-faq"><h2>Preguntas frecuentes</h2>';
     for(var i=0;i<Q.length;i++)h+='<details><summary>'+Q[i][0]+'</summary><div class="fin-faq-a">'+Q[i][1]+'</div></details>';
     h+='</div>';
-    uc.insertAdjacentHTML('afterend',h);
+    uc.insertAdjacentHTML('beforebegin',h);
     try{var ld={'@context':'https://schema.org','@type':'FAQPage','mainEntity':Q.map(function(q){var d=document.createElement('div');d.innerHTML=q[1];return {'@type':'Question','name':q[0],'acceptedAnswer':{'@type':'Answer','text':d.textContent}};})};
       var sc=document.createElement('script');sc.type='application/ld+json';sc.textContent=JSON.stringify(ld);document.head.appendChild(sc);}catch(e){}
     return true;
