@@ -349,3 +349,111 @@ var n=0;(function loop(){ var b=topLink(); if(b==="no") return; var a=build(n>=4
 }catch(err){}
 })();
 
+
+/* ===== 22-dic-2026: PREGUNTAS FRECUENTES EN FICHA + CIRCULOS DE CATEGORIAS EN HOME + BUSQUEDA PASILLO -> CATEGORIA PASILLOS (reuniones Manu) ===== */
+(function(){
+  var P=location.pathname, OL='#69693F';
+  /* 1) Busqueda con "pasillo" -> categoria PASILLOS (los anuncios que caian en una busqueda mezclada) */
+  try{
+    if(/^\/search\/?$/.test(P)){
+      var sp=new URLSearchParams(location.search), q=(sp.get('q')||'').toLowerCase();
+      if(/pasillo/.test(q)){ sp.delete('q'); var r=sp.toString(); location.replace('/alfombras/pasillos/'+(r?'?'+r:'')); return; }
+    }
+  }catch(e){}
+
+  var css=document.createElement('style');
+  css.textContent=
+  ".fin-faq{margin:28px 0 8px;font-family:'Instrument Sans',sans-serif;color:#3F3D38}"+
+  ".fin-faq h2{font:700 22px/1.2 'Instrument Sans',sans-serif;color:"+OL+";margin:0 0 12px}"+
+  ".fin-faq details{border-top:1px solid #dcdcd0}.fin-faq details:last-of-type{border-bottom:1px solid #dcdcd0}"+
+  ".fin-faq summary{list-style:none;cursor:pointer;padding:14px 32px 14px 0;position:relative;font:600 16px/1.35 'Instrument Sans',sans-serif;color:#3F3D38}"+
+  ".fin-faq summary::-webkit-details-marker{display:none}"+
+  ".fin-faq summary:after{content:'+';position:absolute;right:4px;top:10px;font:400 24px/1 'Instrument Sans',sans-serif;color:"+OL+"}"+
+  ".fin-faq details[open] summary:after{content:'\\2212'}"+
+  ".fin-faq .fin-faq-a{padding:0 0 16px;font-size:15px;line-height:1.55;color:#4A4848}"+
+  ".fin-faq .fin-faq-a a{color:"+OL+";text-decoration:underline}"+
+  ".fin-circ{margin:22px auto 14px;padding:0 12px;font-family:'Instrument Sans',sans-serif}"+
+  ".fin-circ ul{display:flex;gap:22px;justify-content:center;list-style:none;margin:0;padding:4px 2px 8px;overflow-x:auto;scrollbar-width:none}"+
+  ".fin-circ ul::-webkit-scrollbar{display:none}"+
+  ".fin-circ li{flex:0 0 auto;text-align:center;width:104px}"+
+  ".fin-circ a{display:block;text-decoration:none;color:#3F3D38}"+
+  ".fin-circ img{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 8px;border:1px solid #d6d6cc;transition:transform .2s}"+
+  ".fin-circ a:hover img{transform:scale(1.05)}"+
+  ".fin-circ span{display:block;font:600 13px/1.2 'Instrument Sans',sans-serif;text-transform:uppercase;letter-spacing:.02em}"+
+  "@media(max-width:767px){.fin-circ ul{justify-content:flex-start;gap:14px}.fin-circ li{width:84px}.fin-circ img{width:76px;height:76px}.fin-circ span{font-size:11.5px}}";
+  document.head.appendChild(css);
+
+  function img(f){return 'https://acdn-us.mitiendanube.com/stores/001/006/862/products/'+f+'-480-0.webp';}
+
+  /* 2) Circulos de categorias en la home, entre el banner principal y el primer carrusel */
+  var CATS=[
+    ['Nuevas','/preventa/','store_5519_wyge1yw6xf539wevmo3l_1793549475-f5c3603ee7cafb8ed917935496859624'],
+    ['Lavables','/alfombras/lavables/','alfombra-maite-pelo-largo-ambiente-36df45dd4730cd3e6317957409273746'],
+    ['Yute y sisal','/alfombras/a-medida/yute-y-sisal-a-medida/','cb3a7d81-cebb-4042-ab44-a1a576fe2cdb-a0e5c94902ae69d85917915718144172'],
+    ['Interior y exterior','/alfombras/sinteticas-interior-y-exterior-de-india/','store_5519_v9egckz7gk7by7dvnqlb_1793549478-33ba738b74e5dbfb8017935496810360'],
+    ['Persas','/alfombras/persas/','store_5519_cbajw0oy5c2oz2gt5ogk_1793549493-e50c233cf59f7b406617935497247613'],
+    ['Pasillos','/alfombras/pasillos/','img_0269-5c6f95e7aef96f633417643375367667'],
+    ['Lana','/alfombras/lana-de-india/','alfombra-kaia-lana-yute-ambiente-67da36c4036933ffa117957408589645'],
+    ['Ofertas','/hasta-50-off/','store_5519_rhzrsj4uqnnce9xmdldh_1795933759-022eb79c75fe0601d017959340378138']
+  ];
+  function circles(){
+    if(!document.body.classList.contains('template-home'))return true;
+    if(document.querySelector('.fin-circ'))return true;
+    var s=document.querySelector('section[data-store="home-slider"],[data-store="home-slider"]');
+    if(!s)return false;
+    var h='<nav class="fin-circ" aria-label="Categorías de alfombras"><ul>';
+    for(var i=0;i<CATS.length;i++){var c=CATS[i];h+='<li><a href="'+c[1]+'"><img src="'+img(c[2])+'" alt="Alfombras '+c[0].toLowerCase()+' - Finia Home" loading="lazy" width="96" height="96"><span>'+c[0]+'</span></a></li>';}
+    h+='</ul></nav>';
+    s.insertAdjacentHTML('afterend',h);return true;
+  }
+
+  /* 3) Preguntas frecuentes en la ficha (texto real + datos estructurados FAQPage) */
+  function faq(){
+    if(!document.body.classList.contains('template-product'))return true;
+    if(document.querySelector('.fin-faq'))return true;
+    var uc=document.querySelector('[data-store^="product-description"] .user-content')||document.querySelector('.user-content');
+    var h1=document.querySelector('h1');
+    if(!uc||!h1)return false;
+    var name=h1.innerText.toUpperCase(), bc=((document.querySelector('.breadcrumbs, .breadcrumb')||{}).innerText||'').toUpperCase();
+    if(/MANTA|TEXTILES/.test(name+' '+bc))return true;
+    var txt=uc.innerText.toLowerCase(), pedido=/A PEDIDO/.test(name);
+    var mat=/sisal/.test(name)?'sisal':/yute/.test(name)?'yute':/sint[eé]tica|polipropileno|poli[eé]ster|\bpet\b/.test(txt)?'sint':/lana/.test(txt)?'lana':'otro';
+    var pm=txt.match(/producci[oó]n[^.\n]{0,25}?((?:aproximadamente |entre )?\d{1,2}(?:\s*(?:a|y|-)\s*\d{1,2})?\s*d[ií]as(?: h[aá]biles)?)/);
+    var plazo=pm?pm[1]:'entre 20 y 30 días';
+    var anti=pedido?', y trae antideslizante incorporado: no se mueve ni se arruga':'';
+    var WA='<a href="https://wa.me/5491125860702" target="_blank" rel="noopener">WhatsApp</a>';
+    var Q=[];
+    Q.push(['¿Cuánto tarda en llegar?', pedido
+      ? 'La hacemos a pedido para vos: la producción lleva '+plazo+' y después la enviamos gratis a todo el país. Cuando sale, te llega por mail el número de seguimiento.'
+      : 'Está lista para enviar: la despachamos esa semana o la siguiente, con envío gratis a todo el país. Cuando sale, te llega por mail el número de seguimiento.']);
+    Q.push(['¿Cómo sé qué medida necesito?','Mirá la <a href="/guia-de-medidas/">guía de medidas</a> por ambiente o usá el <a href="/probador-virtual/">probador de medidas</a>. Si tenés dudas, mandanos por '+WA+' una foto del espacio con las medidas y te asesoramos sin costo.']);
+    var limp={
+      sisal:'El sisal es de muy bajo mantenimiento: alcanza con aspirarla de vez en cuando, sin cepillo y con succión suave. Si se mancha, absorbé enseguida con un paño seco y limpiá solo esa zona con una esponja apenas húmeda y jabón neutro. No va al lavarropas.',
+      yute:'Alcanza con aspirarla de vez en cuando, sin cepillo y con succión suave. Si se mancha, absorbé enseguida con un paño seco y limpiá solo esa zona con una esponja apenas húmeda y jabón neutro. Conviene mojarla lo menos posible y no va al lavarropas.',
+      sint:'Es sintética y muy fácil de limpiar. En la descripción de arriba tenés cómo lavarla y en <a href="/mantenimiento-y-limpieza-de-alfombras/">Mantenimiento y limpieza</a> está la guía completa.',
+      lana:'Alcanza con aspirarla de vez en cuando, sin cepillo y con succión suave. Si se mancha, absorbé enseguida con un paño seco y limpiá esa zona con agua y jabón neutro dando golpecitos. Para una limpieza profunda, un servicio profesional.',
+      otro:'En la descripción de arriba tenés cómo cuidarla y en <a href="/mantenimiento-y-limpieza-de-alfombras/">Mantenimiento y limpieza</a> está la guía completa.'
+    };
+    Q.push(['¿Cómo se limpia?',limp[mat]]);
+    var chicos={
+      sisal:'Sí. El sisal es firme y muy resistente, ideal para lugares de mucho tránsito'+anti+'. Si hay algún accidente, absorbelo enseguida, porque es una fibra natural que no conviene mojar.',
+      yute:'Sí, con un cuidado: el yute es suave y resistente'+anti+'. Conviene cuidarlo del roce constante (por ejemplo, de las sillas) y absorber enseguida cualquier accidente.',
+      sint:'Sí. Es ideal para espacios de mucho uso y casas con chicos y mascotas: no retiene polvo y es muy fácil de limpiar.',
+      lana:'Es suave y cálida, ideal para donde se camina descalzo. Para lugares de mucho uso o con mascotas que rasquen, te asesoramos por '+WA+' para elegir la mejor opción.',
+      otro:'Escribinos por '+WA+' contándonos cómo es tu casa y te recomendamos la mejor opción.'
+    };
+    Q.push(['¿Sirve si tengo chicos o mascotas?',chicos[mat]]);
+    Q.push(['¿Cómo puedo pagar?','Con tarjeta en hasta 6 cuotas sin interés, o con 20% de descuento pagando por transferencia o depósito. El envío es gratis a todo el país.']);
+    if(pedido) Q.push(['¿La pueden hacer en otra medida?','Sí: además de las medidas de la lista, la hacemos a medida en el tamaño que necesites. Escribinos por '+WA+' y te pasamos el precio.']);
+    else Q.push(['¿Tiene cambio?','Sí. Tenés 10 días corridos desde que la recibís para cambiarla o devolverla sin cargo, una sola vez, sin uso y en su empaque. Más info en la <a href="/politica-de-cambios/">política de cambios</a>.']);
+    var h='<div class="fin-faq"><h2>Preguntas frecuentes</h2>';
+    for(var i=0;i<Q.length;i++)h+='<details><summary>'+Q[i][0]+'</summary><div class="fin-faq-a">'+Q[i][1]+'</div></details>';
+    h+='</div>';
+    uc.insertAdjacentHTML('afterend',h);
+    try{var ld={'@context':'https://schema.org','@type':'FAQPage','mainEntity':Q.map(function(q){var d=document.createElement('div');d.innerHTML=q[1];return {'@type':'Question','name':q[0],'acceptedAnswer':{'@type':'Answer','text':d.textContent}};})};
+      var sc=document.createElement('script');sc.type='application/ld+json';sc.textContent=JSON.stringify(ld);document.head.appendChild(sc);}catch(e){}
+    return true;
+  }
+
+  var n=0;(function tick(){var a=circles(),b=faq();if(!(a&&b)&&++n<40)setTimeout(tick,250);})();
+})();
