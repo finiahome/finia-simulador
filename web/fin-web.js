@@ -418,7 +418,7 @@ var n=0;(function loop(){ var b=topLink(); if(b==="no") return; var a=build(n>=4
     var name=h1.innerText.toUpperCase(), bc=((document.querySelector('.breadcrumbs, .breadcrumb')||{}).innerText||'').toUpperCase();
     if(/MANTA|TEXTILES/.test(name+' '+bc))return true;
     var txt=uc.innerText.toLowerCase(), pedido=/A PEDIDO/.test(name);
-    var mat=/sisal/.test(name)?'sisal':/yute/.test(name)?'yute':/sint[eé]tica|polipropileno|poli[eé]ster|\bpet\b/.test(txt)?'sint':/lana/.test(txt)?'lana':'otro';
+    var mat=/sisal/.test(name)?'sisal':/yute/.test(name)?'yute':/PERSA (TIKA|TAVI)\b/.test(name)?'algpol':/sint[eé]tica|polipropileno|poli[eé]ster|\bpet\b/.test(txt)?'sint':/lana/.test(txt)?'lana':'otro';
     var pm=txt.match(/producci[oó]n[^.\n]{0,25}?((?:aproximadamente |entre )?\d{1,2}(?:\s*(?:a|y|-)\s*\d{1,2})?\s*d[ií]as(?: h[aá]biles)?)/);
     var plazo=pm?pm[1]:'entre 20 y 30 días';
     var anti=pedido?', y trae antideslizante incorporado: no se mueve ni se arruga':'';
@@ -432,6 +432,7 @@ var n=0;(function loop(){ var b=topLink(); if(b==="no") return; var a=build(n>=4
     var limp={
       sisal:'El sisal es de muy bajo mantenimiento: alcanza con aspirarla de vez en cuando, sin cepillo y con succión suave. Si se mancha, absorbé enseguida con un paño seco y limpiá solo esa zona con una esponja apenas húmeda y jabón neutro. No va al lavarropas.',
       yute:'Alcanza con aspirarla de vez en cuando, sin cepillo y con succión suave. Si se mancha, absorbé enseguida con un paño seco y limpiá solo esa zona con una esponja apenas húmeda y jabón neutro. Conviene mojarla lo menos posible y no va al lavarropas.',
+      algpol:'Es de algodón y poliéster y se puede lavar en lavadero o en lavarropas, según la medida, con agua fría y jabón neutro. Secala a la sombra. Para el día a día, alcanza con aspirarla de vez en cuando, sin cepillo y con succión suave.',
       sint:'Es sintética y muy fácil de limpiar. En la descripción tenés cómo lavarla y en <a href="/mantenimiento-y-limpieza-de-alfombras/">Mantenimiento y limpieza</a> está la guía completa.',
       lana:'Alcanza con aspirarla de vez en cuando, sin cepillo y con succión suave. Si se mancha, absorbé enseguida con un paño seco y limpiá esa zona con agua y jabón neutro dando golpecitos. Para una limpieza profunda, un servicio profesional.',
       otro:'En la descripción tenés cómo cuidarla y en <a href="/mantenimiento-y-limpieza-de-alfombras/">Mantenimiento y limpieza</a> está la guía completa.'
@@ -440,6 +441,7 @@ var n=0;(function loop(){ var b=topLink(); if(b==="no") return; var a=build(n>=4
     var chicos={
       sisal:'Sí. El sisal es firme y muy resistente, ideal para lugares de mucho tránsito'+anti+'. Si hay algún accidente, absorbelo enseguida, porque es una fibra natural que no conviene mojar.',
       yute:'Sí, con un cuidado: el yute es suave y resistente'+anti+'. Conviene cuidarlo del roce constante (por ejemplo, de las sillas) y absorber enseguida cualquier accidente.',
+      algpol:'Sí. Es una gran opción si hay chicos y mascotas: es suave al tacto y se puede lavar en lavadero o en lavarropas, según la medida.',
       sint:'Sí. Es ideal para espacios de mucho uso y casas con chicos y mascotas: no retiene polvo y es muy fácil de limpiar.',
       lana:'Es suave y cálida, ideal para donde se camina descalzo. Para lugares de mucho uso o con mascotas que rasquen, te asesoramos por '+WA+' para elegir la mejor opción.',
       otro:'Escribinos por '+WA+' contándonos cómo es tu casa y te recomendamos la mejor opción.'
